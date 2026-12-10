@@ -218,6 +218,14 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
+          <p className="outline-monogram">
+            <span className="outline-monogram-names">
+              George<span className="amp">&amp;</span>Victoria
+            </span>
+            <span className="outline-monogram-date">
+              {site.outline.monogramDate}
+            </span>
+          </p>
         </div>
       </nav>
 
