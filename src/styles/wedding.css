@@ -982,6 +982,22 @@ font-style:italic}
 flex:none;
 width:2.4em}
 
+.wedding-page .outline-section-nav{
+display:flex;
+flex-wrap:wrap;
+align-items:center;
+justify-content:space-between;
+gap:16px 24px;
+margin-top:40px;
+padding-top:28px;
+border-top:1px solid var(--wedding-line,color-mix(in oklab, currentColor 18%, transparent))}
+
+.wedding-page .outline-section-nav .outline-back{
+margin:0}
+
+.wedding-page .outline-section-nav .outline-next{
+margin:0}
+
 .wedding-page .story-toggle{
 text-align:center;
 margin-top:32px}

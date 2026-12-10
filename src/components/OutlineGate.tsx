@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
-import { isOutlineUnlocked } from '../lib/outlineAccess'
+import { isBridalUnlocked } from '../lib/outlineAccess'
 
 type Props = {
   children: ReactNode
@@ -15,7 +15,7 @@ export default function OutlineGate({
 }: Props) {
   const location = useLocation()
 
-  if (!isOutlineUnlocked()) {
+  if (!isBridalUnlocked()) {
     return (
       <Navigate
         to={redirectTo}
