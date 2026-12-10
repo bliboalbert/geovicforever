@@ -25,16 +25,8 @@
       "href": "#welcome"
     },
     {
-      "label": "Journey",
-      "href": "#journey"
-    },
-    {
-      "label": "Details",
-      "href": "#details"
-    },
-    {
-      "label": "RSVP",
-      "href": "#rsvp"
+      "label": "Celebration",
+      "href": "#outline"
     }
   ],
   "hero": {
@@ -516,15 +508,11 @@
   },
   "closing": {
     "names": "George & Victoria",
-    "date": "JUNE 19, 2027",
-    "bridalCta": {
-      "label": "Meet the bridal team",
-      "href": "/bridalhtml-3a6a09d13fb4ee8e"
-    }
+    "date": "JUNE 19, 2027"
   },
   "bridalPage": {
     "presentInIndexHtml": false,
     "path": "/bridalhtml-3a6a09d13fb4ee8e",
-    "note": "Wedding party members live on a separate route; see bridal-content.json"
+    "note": "Wedding party route is soft-gated; only linked from Order of Events outline after unlock."
   }
 }
