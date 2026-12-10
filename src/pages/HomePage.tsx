@@ -7,7 +7,6 @@ import OutlineSectionNav from '../components/OutlineSectionNav'
 import {
   ArrowUpRight,
   CalendarPlus,
-  ChevronDown,
   Coffee,
   Compass,
   MapPin,
@@ -157,10 +156,6 @@ export default function HomePage() {
           June 19, 2027 <span aria-hidden="true">·</span> Lexington &amp;
           Georgetown, Kentucky
         </p>
-        <a className="more" href="#welcome" aria-label="Scroll">
-          <ChevronDown />
-          <span>Our next chapter</span>
-        </a>
       </div>
 
       <figure className="captioned-photo" id="welcome">
