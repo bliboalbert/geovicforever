@@ -98,11 +98,18 @@ export default function HomePage() {
     }
 
     const id = pendingHash
-    const frame = requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView()
-      setPendingHash(null)
+    // Double rAF: wait until the revealed section (and its leading photo) is laid out.
+    let inner = 0
+    const outer = requestAnimationFrame(() => {
+      inner = requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({ block: 'start' })
+        setPendingHash(null)
+      })
     })
-    return () => cancelAnimationFrame(frame)
+    return () => {
+      cancelAnimationFrame(outer)
+      cancelAnimationFrame(inner)
+    }
   }, [activeSection, pendingHash])
 
   function openFromOutline(href: string, event?: MouseEvent) {
@@ -226,7 +233,7 @@ export default function HomePage() {
 
       {activeSection === 'journey' && (
         <>
-          <figure className="captioned-photo">
+          <figure className="captioned-photo" id="journey">
             <div className="photo-band">
               <img
                 className="bg"
@@ -240,7 +247,7 @@ export default function HomePage() {
             </figcaption>
           </figure>
 
-          <section className="screen story" id="journey">
+          <section className="screen story">
             <div className="inner">
               <h2>{site.journey.heading}</h2>
               {visibleChapters.map((chapter) => (
@@ -493,7 +500,7 @@ export default function HomePage() {
 
       {activeSection === 'gifts' && (
         <>
-          <figure className="captioned-photo">
+          <figure className="captioned-photo" id="gifts">
             <div className="photo-band gifts-band">
               <img
                 className="bg"
@@ -508,7 +515,7 @@ export default function HomePage() {
             </figcaption>
           </figure>
 
-          <section className="screen gifts" id="gifts">
+          <section className="screen gifts">
             <div className="inner">
               {site.gifts.paragraphs.map((p) => (
                 <p key={p}>{p}</p>

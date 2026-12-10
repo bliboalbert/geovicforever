@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import bridal from '../data/bridal.json'
 import SiteHeader from '../components/SiteHeader'
@@ -9,10 +10,15 @@ import {
 export default function BridalPage() {
   const next = getNextOutlineItem('bridal')
 
+  // Coming from the mid-page outline keeps scroll position; reset so party photos show.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   return (
     <>
       <SiteHeader homePrefix="/" />
-      <main className="bridal-team screen center">
+      <main className="bridal-team screen center" id="bridal">
         <div className="inner">
           <h1>{bridal.page.heading}</h1>
 
