@@ -1,8 +1,14 @@
 import { Link } from 'react-router-dom'
 import bridal from '../data/bridal.json'
 import SiteHeader from '../components/SiteHeader'
+import {
+  getNextOutlineItem,
+  setActiveOutlineSection,
+} from '../lib/outlineAccess'
 
 export default function BridalPage() {
+  const next = getNextOutlineItem('bridal')
+
   return (
     <>
       <SiteHeader homePrefix="/" />
@@ -48,9 +54,28 @@ export default function BridalPage() {
             ))}
           </div>
 
-          <Link to="/#outline" className="wedding-button">
-            {bridal.page.backLink.label}
-          </Link>
+          <nav className="outline-section-nav" aria-label="Outline navigation">
+            <Link
+              to={{ pathname: '/', hash: 'outline' }}
+              className="guest-text-link outline-back"
+              onClick={() => setActiveOutlineSection(null)}
+            >
+              ← Celebration Order of Events
+            </Link>
+            {next && (
+              <Link
+                to={
+                  next.href.startsWith('#')
+                    ? { pathname: '/', hash: next.href.slice(1) }
+                    : next.href
+                }
+                className="wedding-button outline-next"
+                onClick={() => setActiveOutlineSection(next.id)}
+              >
+                Next: {next.label}
+              </Link>
+            )}
+          </nav>
         </div>
       </main>
     </>
