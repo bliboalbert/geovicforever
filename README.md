@@ -33,7 +33,7 @@ By default the form POSTs to the live Google Apps Script endpoint used by geovic
 ## Pages
 
 - `/` — full marketing + RSVP single page
-- `/bridalhtml-3a6a09d13fb4ee8e` — bridal team (also linked as `/bridal`)
+- `/bridalhtml-3a6a09d13fb4ee8e` — The Wedding Party (also linked as `/bridal`)
 
 ## Content
 

@@ -38,7 +38,7 @@ export const OUTLINE_FLOW: OutlineItem[] = [
   {
     id: 'bridal',
     num: '04',
-    label: 'Our Wedding Party',
+    label: 'The Wedding Party',
     href: BRIDAL_PATH,
   },
   { id: 'rsvp', num: '05', label: 'RSVP', href: '#rsvp' },
