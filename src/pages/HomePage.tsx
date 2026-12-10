@@ -366,9 +366,7 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <p className="note">
-              <strong>{site.details.paletteReservedNote}</strong>
-            </p>
+            <p className="palette-avoid-note">{site.details.paletteReservedNote}</p>
             <OutlineSectionNav
               section="details"
               onOpen={openFromOutline}

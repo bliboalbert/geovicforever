@@ -597,6 +597,20 @@ background:var(--wedding-burgundy)}
 color:var(--muted-foreground);
 font-size:12px}
 
+.wedding-page .palette-avoid-note{
+max-width:640px;
+margin:0 0 8px;
+padding:14px 18px;
+border-radius:var(--radius);
+background:color-mix(in oklab, var(--secondary) 72%, var(--background));
+border-left:2px solid color-mix(in oklab, var(--accent) 55%, transparent);
+color:var(--foreground);
+font-family:var(--wedding-body);
+font-size:13px;
+font-weight:500;
+letter-spacing:.01em;
+line-height:1.6}
+
 .wedding-page #stay{
 background:var(--muted)}
 
