@@ -12,9 +12,12 @@ import {
   MapPin,
   Utensils,
 } from '../components/Icons'
-import { useState } from 'react'
-
-const BRIDAL = '/bridalhtml-3a6a09d13fb4ee8e'
+import { useEffect, useState, type MouseEvent } from 'react'
+import {
+  GATED_HASHES,
+  isOutlineUnlocked,
+  unlockOutlineAccess,
+} from '../lib/outlineAccess'
 
 function boldHamburg(text: string) {
   const marker = 'Hamburg / East Lexington area'
@@ -37,8 +40,63 @@ function PlaceIcon({ category }: { category: string }) {
 
 export default function HomePage() {
   const [storyOpen, setStoryOpen] = useState(false)
+  const [unlocked, setUnlocked] = useState(() => isOutlineUnlocked())
+  const [pendingHash, setPendingHash] = useState<string | null>(null)
   const visibleChapters = site.journey.chapters.filter((c) => !c.inStoryMore)
   const hiddenChapters = site.journey.chapters.filter((c) => c.inStoryMore)
+
+  useEffect(() => {
+    const syncFromLocation = () => {
+      const hash = window.location.hash.replace(/^#/, '')
+
+      if (hash && GATED_HASHES.has(hash)) {
+        if (!isOutlineUnlocked()) {
+          window.history.replaceState(null, '', '/#outline')
+          setUnlocked(false)
+          setPendingHash('outline')
+          return
+        }
+        setUnlocked(true)
+        setPendingHash(hash)
+        return
+      }
+
+      if (hash === 'outline' || hash === 'welcome' || hash === 'home') {
+        setPendingHash(hash)
+      }
+    }
+
+    syncFromLocation()
+    window.addEventListener('hashchange', syncFromLocation)
+    return () => window.removeEventListener('hashchange', syncFromLocation)
+  }, [])
+
+  useEffect(() => {
+    if (!pendingHash) return
+    if (GATED_HASHES.has(pendingHash) && !unlocked) return
+
+    const id = pendingHash
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView()
+      setPendingHash(null)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [unlocked, pendingHash])
+
+  function openFromOutline(href: string, event?: MouseEvent) {
+    unlockOutlineAccess()
+    setUnlocked(true)
+
+    if (href.startsWith('/')) {
+      // React Router Link handles navigation after unlock.
+      return
+    }
+
+    event?.preventDefault()
+    const id = href.replace(/^#/, '')
+    window.history.pushState(null, '', href)
+    setPendingHash(id)
+  }
 
   return (
     <>
@@ -105,13 +163,19 @@ export default function HomePage() {
             {site.outline.items.map((item) => (
               <li key={item.num}>
                 {item.href.startsWith('/') ? (
-                  <Link to={item.href}>
+                  <Link
+                    to={item.href}
+                    onClick={() => openFromOutline(item.href)}
+                  >
                     <span className="outline-num">{item.num}</span>
                     <span className="outline-label">{item.label}</span>
                     <ArrowUpRight size={16} className="outline-arrow" />
                   </Link>
                 ) : (
-                  <a href={item.href}>
+                  <a
+                    href={item.href}
+                    onClick={(event) => openFromOutline(item.href, event)}
+                  >
                     <span className="outline-num">{item.num}</span>
                     <span className="outline-label">{item.label}</span>
                     <ArrowUpRight size={16} className="outline-arrow" />
@@ -123,6 +187,8 @@ export default function HomePage() {
         </div>
       </nav>
 
+      {unlocked && (
+        <>
       <figure className="captioned-photo">
         <div className="photo-band">
           <img
@@ -402,11 +468,10 @@ export default function HomePage() {
             </span>
             <span className="sign-date">{site.closing.date}</span>
           </p>
-          <Link to={BRIDAL} className="wedding-button">
-            {site.closing.bridalCta.label} <ArrowUpRight />
-          </Link>
         </div>
       </section>
+        </>
+      )}
     </>
   )
 }

@@ -48,7 +48,7 @@ export default function BridalPage() {
             ))}
           </div>
 
-          <Link to={bridal.page.backLink.href} className="wedding-button">
+          <Link to="/#outline" className="wedding-button">
             {bridal.page.backLink.label}
           </Link>
         </div>

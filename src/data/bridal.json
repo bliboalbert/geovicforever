@@ -18,16 +18,8 @@
       "href": "/#welcome"
     },
     {
-      "label": "Journey",
-      "href": "/#journey"
-    },
-    {
-      "label": "Details",
-      "href": "/#details"
-    },
-    {
-      "label": "RSVP",
-      "href": "/#rsvp"
+      "label": "Celebration",
+      "href": "/#outline"
     }
   ],
   "page": {
@@ -38,7 +30,7 @@
     ],
     "backLink": {
       "label": "Back",
-      "href": "/#throwback"
+      "href": "/#outline"
     }
   },
   "bridesmaids": [
