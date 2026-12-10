@@ -268,11 +268,6 @@ export default function HomePage() {
                     : site.journey.toggle.expandLabel}
                 </button>
               </div>
-              <OutlineSectionNav
-                section="journey"
-                onOpen={openFromOutline}
-                onBackToOutline={backToOutline}
-              />
             </div>
           </section>
 
@@ -284,6 +279,11 @@ export default function HomePage() {
                   <img key={img.src} src={img.src} alt={img.alt} loading="lazy" />
                 ))}
               </div>
+              <OutlineSectionNav
+                section="journey"
+                onOpen={openFromOutline}
+                onBackToOutline={backToOutline}
+              />
             </div>
           </section>
         </>
