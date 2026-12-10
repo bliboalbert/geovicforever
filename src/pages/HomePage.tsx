@@ -124,11 +124,11 @@ export default function HomePage() {
       </nav>
 
       <figure className="captioned-photo">
-        <div className="screen center">
+        <div className="photo-band">
           <img
             className="bg"
             src={site.photoBand.imageSrc}
-            alt=""
+            alt="George and Victoria together in kente"
             loading="lazy"
           />
         </div>
@@ -356,8 +356,8 @@ export default function HomePage() {
         imageAlt={site.rsvp.imageAlt}
       />
 
-      <figure className="captioned-photo gifts-photo">
-        <div className="screen center">
+      <figure className="captioned-photo">
+        <div className="photo-band gifts-band">
           <img
             className="bg"
             src={site.gifts.imageSrc}
@@ -365,7 +365,7 @@ export default function HomePage() {
             loading="lazy"
           />
         </div>
-        <figcaption className="photo-caption">
+        <figcaption className="photo-caption gift-caption">
           <p className="caption-script">{site.gifts.captionScript}</p>
           <h2>{site.gifts.captionHeading}</h2>
         </figcaption>
