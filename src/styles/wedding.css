@@ -31,8 +31,17 @@ src:url(/site-assets/d9ec821052ff94a7.woff2)format("woff2")}
 --wedding-display:"Cormorant Garamond", Georgia, serif;
 --wedding-body:"DM Sans", Arial, sans-serif}
 
-html,body,#root{margin:0;min-height:100%;}
-body{background:var(--background);color:var(--foreground);font-family:var(--wedding-body);}
+html,body,#root{
+margin:0;
+min-height:100%;
+}
+
+body{
+background:var(--background);
+color:var(--foreground);
+font-family:var(--wedding-body);
+}
+
 
 .wedding-page{
 background:var(--background);
@@ -177,13 +186,6 @@ margin:0;
 position:absolute;
 inset:auto 7% 14px;
 transform:none}
-
-.wedding-page .hero>.bg{
-object-position:center 24%}
-
-.wedding-page .hero{
-height:min(1000px,100svh - 132px);
-min-height:900px}
 
 .wedding-page .captioned-photo{
 margin:0;
@@ -877,191 +879,6 @@ overflow:hidden}
 transform-origin:52% 49%;
 transform:scale(5.6)}
 
-.wedding-page .screen:not(.hero){
-padding-left:max(7%,50% - 660px);
-padding-right:max(7%,50% - 660px)}
-
-.wedding-page .nav{
-padding:0 5%}
-
-.wedding-page .nav nav{
-gap:18px}
-
-.wedding-page .hero{
-padding:36px 6%}
-
-.wedding-page .names{
-font-size:66px}
-
-.wedding-page .screen{
-padding:72px 6%}
-
-.wedding-page .story,.wedding-page .panel{
-gap:6%}
-
-.wedding-page .nav{
-flex-direction:column;
-justify-content:center;
-gap:10px;
-height:92px;
-padding:10px 20px}
-
-.wedding-page .brand{
-font-size:23px}
-
-.wedding-page .nav nav{
-justify-content:center;
-gap:18px;
-width:100%}
-
-.wedding-page .nav nav a{
-font-size:10px}
-
-.wedding-page .nav .nav-rsvp{
-border:none;
-gap:4px;
-padding:0}
-
-.wedding-page .screen{
-padding:64px 24px;
-scroll-margin-top:92px}
-
-.wedding-page h2{
-margin-bottom:28px;
-font-size:44px}
-
-.wedding-page .hero{
-height:calc(100svh - 154px);
-min-height:510px;
-padding:30px 24px}
-
-.wedding-page .hero>.bg{
-object-position:center 25%}
-
-.wedding-page .hero-eyebrow{
-margin-bottom:16px;
-font-size:9px}
-
-.wedding-page .names{
-margin-bottom:0;
-font-size:58px}
-
-.wedding-page .hero .names{
-bottom:8px}
-
-.wedding-page .count{
-grid-template-columns:repeat(4,53px);
-gap:14px;
-margin-bottom:22px}
-
-.wedding-page .more span{
-display:none}
-
-.wedding-page .welcome{
-height:calc(100svh - 154px);
-min-height:540px;
-padding:0}
-
-.wedding-page .welcome>.bg{
-object-position:center 26%}
-
-.wedding-page .captioned-photo{
-scroll-margin-top:92px}
-
-.wedding-page .photo-caption{
-padding:24px}
-
-.wedding-page .photo-caption .band-text{
-font-size:30px}
-
-.wedding-page .welcome-note{
-padding-top:0;
-padding-bottom:56px}
-
-.wedding-page .countdown{
-padding-top:44px;
-padding-bottom:44px}
-
-.wedding-page .countdown .count{
-grid-template-columns:repeat(4,minmax(0,1fr));
-gap:12px}
-
-.wedding-page .countdown .count strong{
-font-size:30px}
-
-.wedding-page .greet{
-font-size:36px}
-
-.wedding-page .story,.wedding-page .panel{
-flex-direction:column;
-gap:48px;
-display:flex}
-
-.wedding-page .story-portrait,.wedding-page .panel>.bg{
-width:100%;
-position:static}
-
-.wedding-page .story-portrait img{
-aspect-ratio:4/5}
-
-.wedding-page .panel>.bg{
-aspect-ratio:3/2}
-
-.wedding-page .photo-band{
-height:calc(100svh - 154px);
-min-height:480px}
-
-.wedding-page .bridesmaid-grid{
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:12px;
-margin-bottom:32px}
-
-.wedding-page .bridesmaid-grid figcaption{
-margin-top:12px;
-font-size:17px}
-
-.wedding-page .bridesmaid-grid figcaption span{
-margin-top:5px;
-font-size:9px}
-
-.wedding-page .story .inner,.wedding-page .panel .inner{
-max-width:none}
-
-.wedding-page .day li{
-flex-direction:column;
-gap:6px;
-padding-left:38px}
-
-.wedding-page .day li>div:last-child{
-padding-top:0}
-
-.wedding-page .palette{
-gap:12px}
-
-.wedding-page .palette li{
-font-size:10px}
-
-.wedding-page .mosaic{
-gap:14px;
-margin-top:32px}
-
-.wedding-page #throwback .mosaic{
-grid-template-columns:1fr 1fr;
-gap:14px}
-
-.wedding-page .sign-names{
-font-size:38px}
-
-.wedding-page .pay{
-gap:12px}
-
-.wedding-page main.screen h1{
-font-size:48px}
-
-.wedding-page *,.wedding-page :before,.wedding-page :after{
-transition:none!important;
-animation:none!important}
-
 .wedding-page p:not(.band-text):not(.caption-script):not(.lead):not(.verse):not(.greet),.wedding-page li,.wedding-page label{
 font-family:var(--wedding-body)}
 
@@ -1079,18 +896,6 @@ position:static}
 
 .wedding-page section.panel .inner{
 padding:96px 0}
-
-.wedding-page section.panel{
-gap:0;
-padding:0}
-
-.wedding-page section.panel>.bg{
-aspect-ratio:3/2;
-height:auto;
-min-height:0}
-
-.wedding-page section.panel .inner{
-padding:48px 7%}
 
 .wedding-page .gift-caption{
 padding-bottom:0!important}
@@ -1211,19 +1016,6 @@ color:var(--accent);
 margin:8px 10px 0 0;
 font-size:70px;
 line-height:.85}
-
-.wedding-page #journey .story-chapter{
-grid-template-columns:32px minmax(0,1fr);
-gap:12px;
-margin-top:36px;
-padding-top:20px;
-font-size:27px}
-
-.wedding-page #journey .chapter-number{
-font-size:22px}
-
-.wedding-page #journey .story-opening:first-letter{
-font-size:62px}
 
 .wedding-page #details .guest-calendar{
 text-align:center;
@@ -1355,19 +1147,6 @@ display:flex}
 .wedding-page .guest-place-links .guest-map-links{
 margin-top:0}
 
-.wedding-page #details .guest-actions{
-grid-template-columns:1fr;
-display:grid}
-
-.wedding-page #details .guest-palette{
-gap:12px}
-
-.wedding-page #details .guest-palette .swatch{
-height:80px}
-
-.wedding-page #details .guest-palette li{
-font-size:10px}
-
 .wedding-page #rsvp .rsvp-kicker{
 color:var(--accent);
 margin:0 0 12px;
@@ -1465,16 +1244,12 @@ margin-top:8px}
 margin-bottom:0;
 line-height:1.7}
 
-.wedding-page #rsvp .rsvp-prompt{
-font-size:24px}
-
-.wedding-page #rsvp .rsvp-question{
-margin-bottom:28px}
 
 @media (width>=1500px){
 .wedding-page .hero>.bg{
 object-position:center 24%}
 }
+
 
 @media (width>=2000px){
 .wedding-page .hero{
@@ -1482,11 +1257,13 @@ height:min(1000px,100svh - 132px);
 min-height:900px}
 }
 
+
 @media (width>=1500px){
 .wedding-page .screen:not(.hero){
 padding-left:max(7%,50% - 660px);
 padding-right:max(7%,50% - 660px)}
 }
+
 
 @media (width<=900px){
 .wedding-page .nav{
@@ -1502,6 +1279,7 @@ padding:72px 6%}
 .wedding-page .story,.wedding-page .panel{
 gap:6%}
 }
+
 
 @media (width<=600px){
 .wedding-page .nav{
@@ -1623,11 +1401,13 @@ gap:12px}
 font-size:48px}
 }
 
+
 @media (prefers-reduced-motion:reduce){
 .wedding-page *,.wedding-page :before,.wedding-page :after{
 transition:none!important;
 animation:none!important}
 }
+
 
 @media (width<=600px){
 .wedding-page section.panel{
@@ -1640,6 +1420,7 @@ min-height:0}
 .wedding-page section.panel .inner{
 padding:48px 7%}
 }
+
 
 @media (width<=600px){
 .wedding-page #journey .story-chapter{
@@ -1654,6 +1435,7 @@ font-size:22px}
 font-size:62px}
 }
 
+
 @media (width<=600px){
 .wedding-page #details .guest-actions{
 grid-template-columns:1fr;
@@ -1665,6 +1447,7 @@ height:80px}
 .wedding-page #details .guest-palette li{
 font-size:10px}
 }
+
 
 @media (width<=600px){
 .wedding-page #rsvp .rsvp-prompt{
