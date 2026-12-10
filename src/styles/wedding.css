@@ -870,6 +870,16 @@ object-position:center 15%}
 .wedding-page .f-lawrence img{
 object-position:center 5%}
 
+.wedding-page .f-andrew .ph{
+aspect-ratio:4/5;
+border-radius:50%;
+overflow:hidden}
+
+.wedding-page .f-andrew .ph img{
+object-position:center top;
+transform-origin:50% 14%;
+transform:scale(3.2)}
+
 .wedding-page .f-frank .ph{
 aspect-ratio:4/5;
 border-radius:50%;
