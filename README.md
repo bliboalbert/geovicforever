@@ -1,0 +1,40 @@
+# GEOVIC Forever
+
+Faithful front-end recreation of [geovicforever.com](https://geovicforever.com) — George & Victoria’s wedding site (June 19, 2027, Lexington & Georgetown, Kentucky).
+
+## Stack
+
+- Vite + React 19 + TypeScript
+- React Router (home + bridal party page)
+- Custom CSS ported from the live Lovable/Tailwind wedding stylesheet
+- Public assets under `public/site-assets` and `public/party`
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open the URL Vite prints (usually `http://localhost:5173`).
+
+```bash
+npm run build
+npm run preview
+```
+
+### RSVP
+
+By default the form POSTs to the live Google Apps Script endpoint used by geovicforever.com (same payload shape / `localStorage` reply id).
+
+- Stub locally (no network write): `VITE_RSVP_STUB=1 npm run dev`
+- Override endpoint: `VITE_RSVP_ENDPOINT=https://… npm run dev`
+
+## Pages
+
+- `/` — full marketing + RSVP single page
+- `/bridalhtml-3a6a09d13fb4ee8e` — bridal team (also linked as `/bridal`)
+
+## Content
+
+Copy and links live in `src/data/site.json` and `src/data/bridal.json` for easy edits.

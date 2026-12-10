@@ -1,0 +1,1674 @@
+@font-face{
+font-family:Cormorant Garamond;
+font-style:normal;
+font-weight:400 700;
+font-display:swap;
+src:url(/site-assets/d9ec821052ff94a7.woff2)format("woff2")}
+
+:root{
+--radius:.375rem;
+--background:oklch(99% .003 100);
+--foreground:oklch(25% .025 160);
+--primary:oklch(31% .035 160);
+--primary-foreground:oklch(99% .003 100);
+--secondary:oklch(95% .013 145);
+--secondary-foreground:var(--foreground);
+--muted:oklch(96% .004 100);
+--muted-foreground:oklch(49% .015 160);
+--accent:oklch(43% .075 15);
+--accent-foreground:var(--primary-foreground);
+--border:oklch(86% .013 145);
+--input:var(--border);
+--ring:var(--accent);
+--wedding-photo-text:oklch(99% .003 100);
+--wedding-photo-shade:oklch(16% .025 160);
+--wedding-photo-overlay:linear-gradient(90deg, oklch(16% .025 160/.55), oklch(16% .025 160/0) 65%), linear-gradient(0deg, oklch(16% .025 160/.65), oklch(16% .025 160/0) 65%);
+--wedding-champagne:oklch(88% .042 85);
+--wedding-navy:oklch(31% .061 255);
+--wedding-terracotta:oklch(58% .12 35);
+--wedding-burgundy:oklch(36% .1 15);
+--wedding-purple:oklch(42% .16 300);
+--wedding-display:"Cormorant Garamond", Georgia, serif;
+--wedding-body:"DM Sans", Arial, sans-serif}
+
+html,body,#root{margin:0;min-height:100%;}
+body{background:var(--background);color:var(--foreground);font-family:var(--wedding-body);}
+
+.wedding-page{
+background:var(--background);
+color:var(--foreground);
+font-family:var(--wedding-body);
+font-kerning:normal;
+text-rendering:optimizelegibility;
+-webkit-font-smoothing:antialiased;
+margin:0;
+font-size:16px;
+line-height:1.75}
+
+.wedding-page *,.wedding-page :before,.wedding-page :after{
+box-sizing:border-box;
+letter-spacing:0}
+
+.wedding-page img{
+max-width:100%;
+display:block}
+
+.wedding-page a{
+color:inherit;
+text-decoration:none}
+
+.wedding-page a:focus-visible,.wedding-page input:focus-visible,.wedding-page textarea:focus-visible{
+outline:2px solid var(--ring);
+outline-offset:5px}
+
+.wedding-page .nav{
+z-index:30;
+background:var(--background);
+border-bottom:1px solid var(--border);
+justify-content:space-between;
+align-items:center;
+height:76px;
+padding:0 6%;
+display:flex;
+position:sticky;
+top:0}
+
+.wedding-page .brand{
+font-family:var(--wedding-display);
+letter-spacing:.14em;
+font-size:24px;
+font-weight:500}
+
+.wedding-page .nav nav{
+align-items:center;
+gap:30px;
+display:flex}
+
+.wedding-page .nav nav a{
+letter-spacing:.07em;
+font-size:12px;
+font-weight:500;
+line-height:1;
+transition:color .18s}
+
+.wedding-page .nav nav a:hover{
+color:var(--accent)}
+
+.wedding-page .nav .nav-rsvp{
+border:1px solid var(--border);
+align-items:center;
+gap:12px;
+padding:12px 20px;
+display:flex}
+
+.wedding-page .screen{
+padding:96px 7%;
+scroll-margin-top:76px}
+
+.wedding-page .inner{
+width:100%;
+max-width:760px;
+margin:0 auto}
+
+.wedding-page h1,.wedding-page h2,.wedding-page h3{
+font-family:var(--wedding-display);
+letter-spacing:-.018em;
+text-wrap:balance;
+font-weight:400;
+line-height:1.08}
+
+.wedding-page h2{
+margin:0 0 36px;
+font-size:clamp(48px,4.5vw,60px)}
+
+.wedding-page h3{
+margin:40px 0 18px;
+font-size:clamp(27px,2.5vw,32px);
+line-height:1.2}
+
+.wedding-page p{
+margin:0 0 22px}
+
+.wedding-page p,.wedding-page li,.wedding-page blockquote,.wedding-page figcaption{
+text-wrap:pretty}
+
+.wedding-page .section-kicker{
+letter-spacing:.16em;
+text-transform:uppercase;
+color:var(--accent);
+margin-bottom:18px;
+font-size:10px;
+font-weight:600}
+
+.wedding-page .hero{
+isolation:isolate;
+height:min(780px,100svh - 132px);
+min-height:460px;
+color:var(--wedding-photo-text);
+align-items:end;
+padding:44px 7%;
+display:flex;
+position:relative;
+overflow:hidden}
+
+.wedding-page .hero>.bg{
+object-fit:cover;
+object-position:center 30%;
+z-index:-3;
+width:100%;
+height:100%;
+position:absolute;
+inset:0}
+
+.wedding-page .hero .veil{
+background:var(--wedding-photo-overlay);
+z-index:-2;
+position:absolute;
+inset:0}
+
+.wedding-page .hero .inner{
+text-align:center;
+max-width:none;
+margin:0;
+position:static}
+
+.wedding-page .hero .names{
+margin:0;
+position:absolute;
+inset:auto 7% 14px;
+transform:none}
+
+.wedding-page .hero>.bg{
+object-position:center 24%}
+
+.wedding-page .hero{
+height:min(1000px,100svh - 132px);
+min-height:900px}
+
+.wedding-page .captioned-photo{
+margin:0;
+scroll-margin-top:76px}
+
+.wedding-page .photo-caption{
+text-align:center;
+background:var(--background);
+color:var(--foreground);
+padding:28px 7%}
+
+.wedding-page .photo-caption p,.wedding-page .photo-caption h2{
+margin:0}
+
+.wedding-page .photo-caption .band-text{
+font-family:var(--wedding-display);
+text-wrap:balance;
+font-size:40px;
+font-style:italic;
+line-height:1.2}
+
+.wedding-page .photo-caption .caption-script{
+font-family:var(--wedding-display);
+letter-spacing:.02em;
+color:var(--muted-foreground);
+margin:0 0 10px;
+font-size:26px;
+font-style:italic;
+line-height:1.2}
+
+.wedding-page .hero-caption .more{
+justify-content:center;
+margin-top:12px;
+position:static}
+
+.wedding-page .hero-eyebrow{
+margin:0 0 18px;
+font-size:10px;
+font-weight:500}
+
+.wedding-page .names{
+flex-direction:column;
+align-items:center;
+margin:0 0 26px;
+font-size:88px;
+line-height:.95;
+display:flex}
+
+.wedding-page .names .nm-a{
+transform:translate(-8%)}
+
+.wedding-page .names .nm-b{
+transform:translate(9%)}
+
+.wedding-page .names .amp{
+margin:10px 0;
+font-size:.55em;
+font-style:italic;
+line-height:1;
+display:block}
+
+.wedding-page .when{
+letter-spacing:.07em;
+margin:0 0 20px;
+font-size:12px}
+
+.wedding-page .when>span{
+padding:0 10px}
+
+.wedding-page .count{
+grid-template-columns:repeat(4,64px);
+gap:16px;
+margin:0 0 26px;
+display:grid}
+
+.wedding-page .count>div{
+border-top:1px solid var(--wedding-photo-text)}
+
+.wedding-page .count>div{
+border-top:1px solid color-mix(in oklab, var(--wedding-photo-text) 45%, transparent)}
+
+.wedding-page .count>div{
+padding-top:10px}
+
+.wedding-page .count strong{
+font-family:var(--wedding-display);
+font-variant-numeric:tabular-nums;
+font-size:28px;
+font-weight:400;
+line-height:1;
+display:block}
+
+.wedding-page .count>div>span{
+text-transform:uppercase;
+font-size:8px}
+
+.wedding-page .more{
+align-items:center;
+gap:12px;
+font-size:11px;
+display:flex;
+position:absolute;
+bottom:0;
+right:0}
+
+.wedding-page .wedding-button{
+height:auto;
+min-height:48px;
+font-family:var(--wedding-body);
+letter-spacing:.07em;
+background:var(--primary);
+color:var(--primary-foreground);
+border:1px solid var(--primary);
+box-shadow:none;
+white-space:normal;
+border-radius:0;
+padding:14px 24px;
+font-size:11px;
+font-weight:500;
+line-height:1.4;
+transition:background .18s,transform .18s}
+
+.wedding-page .wedding-button:hover{
+background:var(--accent);
+border-color:var(--accent);
+transform:translateY(-2px)}
+
+.wedding-page .wedding-button-light{
+background:var(--background);
+color:var(--foreground);
+border-color:var(--background)}
+
+.wedding-page .wedding-button-light:hover{
+background:var(--secondary);
+border-color:var(--secondary)}
+
+.wedding-page .welcome{
+isolation:isolate;
+height:min(760px,100svh - 132px);
+min-height:520px;
+padding:0;
+position:relative;
+overflow:hidden}
+
+.wedding-page .welcome>.bg{
+object-fit:cover;
+object-position:center 22%;
+z-index:-3;
+width:100%;
+height:100%;
+position:absolute;
+inset:0}
+
+.wedding-page .welcome-note{
+text-align:center;
+padding-top:0;
+padding-bottom:76px}
+
+.wedding-page .welcome-note .inner{
+max-width:650px}
+
+.wedding-page .welcome-note .lead{
+margin-bottom:20px}
+
+.wedding-page .welcome-note .copy{
+margin:0}
+
+.wedding-page .greet{
+font-family:var(--wedding-display);
+letter-spacing:-.02em;
+text-wrap:balance;
+margin-bottom:28px;
+font-size:clamp(38px,4.2vw,50px);
+line-height:1.15}
+
+.wedding-page .lead{
+max-width:570px;
+font-family:var(--wedding-display);
+color:var(--foreground);
+margin:0 auto 22px;
+font-size:30px;
+font-style:italic;
+line-height:1.25}
+
+.wedding-page .copy{
+font-family:var(--wedding-body);
+font-size:17px;
+font-weight:400;
+line-height:1.8}
+
+.wedding-page .countdown{
+text-align:center;
+border-top:1px solid var(--border);
+border-bottom:1px solid var(--border);
+padding-top:60px;
+padding-bottom:60px}
+
+.wedding-page .countdown .section-kicker{
+text-align:center;
+margin-bottom:30px}
+
+.wedding-page .countdown .count{
+grid-template-columns:repeat(4,minmax(0,88px));
+justify-content:center;
+gap:28px;
+margin:0}
+
+.wedding-page .countdown .count>div{
+border-top-color:var(--border)}
+
+.wedding-page .countdown .count strong{
+font-family:var(--wedding-body);
+color:var(--foreground);
+font-variant-numeric:lining-nums tabular-nums;
+font-size:42px;
+font-weight:300}
+
+.wedding-page .countdown .count>div>span{
+letter-spacing:.14em;
+color:var(--muted-foreground);
+font-size:10px}
+
+.wedding-page .photo-band{
+isolation:isolate;
+text-align:center;
+height:min(760px,100svh - 132px);
+min-height:520px;
+color:var(--wedding-photo-text);
+justify-content:center;
+align-items:end;
+padding:0;
+display:flex;
+position:relative;
+overflow:hidden}
+
+.wedding-page .photo-band>.bg{
+object-fit:cover;
+object-position:center 25%;
+z-index:-3;
+width:100%;
+height:100%;
+position:absolute;
+inset:0}
+
+.wedding-page .photo-band .veil{
+z-index:-2;
+background:linear-gradient(oklch(16% .025 160/0),oklch(16% .025 160/.08) 65%,oklch(16% .025 160/.55));
+position:absolute;
+inset:0}
+
+.wedding-page .photo-band .band-text{
+font-family:var(--wedding-display);
+text-shadow:0 1px 3px oklch(16% .025 160/.5);
+margin:0;
+padding:0 7% 56px;
+font-size:clamp(30px,5vw,56px);
+font-style:italic;
+line-height:1.1}
+
+.wedding-page .story{
+background:var(--secondary);
+display:block}
+
+.wedding-page .story .inner{
+margin:0 auto}
+
+.wedding-page .story-portrait{
+position:sticky;
+top:110px}
+
+.wedding-page .story-portrait img{
+aspect-ratio:4/5;
+object-fit:cover;
+object-position:center 20%;
+width:100%}
+
+.wedding-page .story-portrait p{
+font-family:var(--wedding-display);
+margin:20px 0 0;
+font-size:25px;
+font-style:italic}
+
+.wedding-page .story .inner{
+min-width:0;
+max-width:650px}
+
+.wedding-page .story h3{
+font-size:29px}
+
+.wedding-page .story p{
+font-size:15px;
+line-height:1.9}
+
+.wedding-page .voice{
+border-left:1px solid var(--border);
+margin:28px 0;
+padding-left:22px}
+
+.wedding-page .voice .who{
+margin-top:0;
+font-size:26px;
+font-style:italic}
+
+.wedding-page .voice.victoria .who{
+color:var(--accent)}
+
+.wedding-page .verse{
+border-top:1px solid var(--border);
+font-family:var(--wedding-display);
+text-align:center;
+margin:60px 0 0;
+padding-top:32px;
+font-size:32px;
+font-style:italic;
+line-height:1.35}
+
+.wedding-page .mark{
+color:var(--accent);
+font-size:60px;
+line-height:1;
+display:block}
+
+.wedding-page cite{
+font-family:var(--wedding-body);
+letter-spacing:.14em;
+text-transform:uppercase;
+color:var(--muted-foreground);
+margin-top:20px;
+font-size:10px;
+font-style:normal;
+display:block}
+
+.wedding-page #details .inner{
+max-width:900px}
+
+.wedding-page #details h2,.wedding-page #details>.inner>.section-kicker,.wedding-page #details>.inner>p:first-of-type{
+text-align:center}
+
+.wedding-page .day{
+counter-reset:events;
+margin:48px 0 64px;
+padding:0;
+list-style:none}
+
+.wedding-page .day li{
+counter-increment:events;
+border-top:1px solid var(--border);
+justify-content:space-between;
+gap:24px;
+padding:28px 0 28px 60px;
+display:flex;
+position:relative}
+
+.wedding-page .day li:last-child{
+border-bottom:1px solid var(--border)}
+
+.wedding-page .day li:before{
+content:"0" counter(events);
+font-family:var(--wedding-display);
+color:var(--accent);
+font-size:24px;
+position:absolute;
+top:31px;
+left:0}
+
+.wedding-page .day strong{
+font-family:var(--wedding-display);
+font-size:29px;
+font-weight:400}
+
+.wedding-page .day li>div:last-child{
+white-space:nowrap;
+padding-top:8px;
+font-size:13px}
+
+.wedding-page .palette{
+grid-template-columns:repeat(4,1fr);
+gap:24px;
+margin:32px 0;
+padding:0;
+list-style:none;
+display:grid}
+
+.wedding-page .palette li{
+flex-direction:column;
+align-items:start;
+gap:12px;
+font-size:12px;
+display:flex}
+
+.wedding-page .swatch{
+width:100%;
+height:40px;
+display:block}
+
+.wedding-page .champagne{
+background:var(--wedding-champagne)}
+
+.wedding-page .navy{
+background:var(--wedding-navy)}
+
+.wedding-page .terracotta{
+background:var(--wedding-terracotta)}
+
+.wedding-page .burgundy{
+background:var(--wedding-burgundy)}
+
+.wedding-page .note{
+color:var(--muted-foreground);
+font-size:12px}
+
+.wedding-page #stay{
+background:var(--muted)}
+
+.wedding-page #stay .inner{
+max-width:760px}
+
+.wedding-page .stay{
+margin:28px 0;
+padding:0;
+list-style:none}
+
+.wedding-page .stay li{
+border-top:1px solid var(--border)}
+
+.wedding-page .stay li:last-child{
+border-bottom:1px solid var(--border)}
+
+.wedding-page .stay a{
+justify-content:space-between;
+gap:20px;
+padding:20px 0;
+font-size:14px;
+display:flex}
+
+.wedding-page .stay a:after{
+content:"↗";
+color:var(--accent)}
+
+.wedding-page .stay a:hover,.wedding-page .airbnb:hover{
+color:var(--accent)}
+
+.wedding-page .airbnb{
+text-underline-offset:5px;
+text-decoration:underline}
+
+.wedding-page #throwback .inner{
+max-width:1120px}
+
+.wedding-page .mosaic{
+grid-template-columns:1fr 1fr;
+gap:24px;
+margin-top:44px;
+display:grid}
+
+.wedding-page .panel{
+background:var(--secondary);
+grid-template-columns:1fr 1fr;
+align-items:start;
+gap:8%;
+display:grid}
+
+.wedding-page .panel>.bg{
+aspect-ratio:3/2;
+object-fit:cover;
+object-position:center;
+width:100%;
+position:sticky;
+top:110px}
+
+.wedding-page .panel .inner{
+min-width:0;
+max-width:520px}
+
+.wedding-page .panel h2{
+margin-bottom:16px}
+
+.wedding-page .panel label,.wedding-page .panel legend{
+font-size:12px;
+font-weight:500;
+line-height:1.7;
+display:block}
+
+.wedding-page .panel input[type=text],.wedding-page .panel input[type=email],.wedding-page .panel textarea{
+font-family:var(--wedding-body);
+border:0;
+border-bottom:1px solid var(--input);
+width:100%;
+color:var(--foreground);
+background:0 0;
+border-radius:0;
+margin:6px 0 24px;
+padding:12px 2px;
+font-size:15px}
+
+.wedding-page .panel textarea{
+resize:vertical;
+min-height:88px}
+
+.wedding-page .panel fieldset{
+border:0;
+margin:10px 0 26px;
+padding:0}
+
+.wedding-page .panel .choice{
+align-items:center;
+gap:12px;
+padding:10px 0;
+font-weight:400;
+display:flex}
+
+.wedding-page input[type=radio]{
+accent-color:var(--primary);
+width:16px;
+height:16px}
+
+.wedding-page .send-reply{
+width:100%;
+margin-top:6px}
+
+.wedding-page #rsvp-status{
+min-height:22px;
+color:var(--accent);
+margin-top:16px;
+font-size:12px}
+
+.wedding-page .gifts{
+text-align:center;
+justify-content:center;
+padding-top:14px;
+display:flex}
+
+.wedding-page .gifts-photo{
+aspect-ratio:2/3;
+object-fit:cover;
+width:100%}
+
+.wedding-page .gifts .inner{
+min-width:0;
+max-width:620px;
+margin:0 auto}
+
+.wedding-page .gifts .pay{
+justify-content:center}
+
+.wedding-page .pay{
+grid-template-columns:1fr 1fr;
+gap:14px;
+display:grid}
+
+.wedding-page .pay a{
+background:var(--wedding-purple);
+border:1px solid var(--wedding-purple);
+color:var(--wedding-photo-text);
+letter-spacing:.025em;
+overflow-wrap:anywhere;
+flex-direction:column;
+padding:18px 14px;
+font-size:11px;
+line-height:1.65;
+transition:background-color .18s,border-color .18s;
+display:flex}
+
+.wedding-page .pay a:hover{
+background:oklch(36% .16 300);
+border-color:oklch(36% .16 300)}
+
+.wedding-page .pay .who{
+font-family:var(--wedding-display);
+color:var(--wedding-photo-text);
+margin-bottom:8px;
+font-size:24px}
+
+.wedding-page #throwback{
+text-align:center}
+
+.wedding-page #throwback .mosaic{
+grid-template-columns:repeat(4,1fr);
+gap:20px}
+
+.wedding-page #throwback .mosaic img{
+aspect-ratio:3/4;
+object-fit:cover;
+object-position:center top;
+width:100%}
+
+.wedding-page .signoff{
+margin:80px 0 32px}
+
+.wedding-page .sign-names{
+font-family:var(--wedding-display);
+font-size:48px}
+
+.wedding-page .sign-names .amp{
+color:var(--accent);
+padding:0 12px;
+font-style:italic}
+
+.wedding-page .sign-date{
+letter-spacing:.16em;
+text-transform:uppercase;
+color:var(--muted-foreground);
+margin-top:12px;
+font-size:10px;
+display:block}
+
+.wedding-page main.screen{
+text-align:center;
+align-items:center;
+min-height:calc(100svh - 76px);
+display:flex}
+
+.wedding-page main.screen h1{
+margin:20px 0;
+font-size:64px}
+
+.wedding-page main.screen .wedding-button{
+margin-top:24px}
+
+.wedding-page main.bridal-team{
+display:block}
+
+.wedding-page .bridal-team .inner{
+max-width:1000px}
+
+.wedding-page .bridal-heading{
+color:var(--accent);
+margin:20px 0 48px;
+font-size:32px;
+font-style:italic}
+
+.wedding-page .bridesmaid-grid{
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:40px;
+margin-bottom:40px;
+display:grid}
+
+.wedding-page .bridesmaid-grid figure{
+margin:0}
+
+.wedding-page .bridesmaid-grid img{
+aspect-ratio:4/5;
+object-fit:cover;
+object-position:center 35%;
+border-radius:50%;
+width:100%}
+
+.wedding-page .bridesmaid-grid figcaption{
+font-family:var(--wedding-display);
+margin-top:20px;
+font-size:32px;
+line-height:1.2}
+
+.wedding-page .bridesmaid-grid figcaption span{
+font-family:var(--wedding-body);
+color:var(--muted-foreground);
+margin-top:10px;
+font-size:11px;
+display:block}
+
+.wedding-page .bridal-heading-later{
+margin-top:16px}
+
+.wedding-page .f-wendy img{
+object-position:center 80%}
+
+.wedding-page .f-wendy .ph{
+aspect-ratio:4/5;
+border-radius:50%;
+overflow:hidden}
+
+.wedding-page .f-wendy .ph img{
+transform-origin:50% 62%;
+transform:scale(1.9)}
+
+.wedding-page .f-albert img{
+object-position:center 4%}
+
+.wedding-page .f-frank img{
+object-position:center 15%}
+
+.wedding-page .f-lawrence img{
+object-position:center 5%}
+
+.wedding-page .f-frank .ph{
+aspect-ratio:4/5;
+border-radius:50%;
+overflow:hidden}
+
+.wedding-page .f-frank .ph img{
+transform-origin:52% 49%;
+transform:scale(5.6)}
+
+.wedding-page .screen:not(.hero){
+padding-left:max(7%,50% - 660px);
+padding-right:max(7%,50% - 660px)}
+
+.wedding-page .nav{
+padding:0 5%}
+
+.wedding-page .nav nav{
+gap:18px}
+
+.wedding-page .hero{
+padding:36px 6%}
+
+.wedding-page .names{
+font-size:66px}
+
+.wedding-page .screen{
+padding:72px 6%}
+
+.wedding-page .story,.wedding-page .panel{
+gap:6%}
+
+.wedding-page .nav{
+flex-direction:column;
+justify-content:center;
+gap:10px;
+height:92px;
+padding:10px 20px}
+
+.wedding-page .brand{
+font-size:23px}
+
+.wedding-page .nav nav{
+justify-content:center;
+gap:18px;
+width:100%}
+
+.wedding-page .nav nav a{
+font-size:10px}
+
+.wedding-page .nav .nav-rsvp{
+border:none;
+gap:4px;
+padding:0}
+
+.wedding-page .screen{
+padding:64px 24px;
+scroll-margin-top:92px}
+
+.wedding-page h2{
+margin-bottom:28px;
+font-size:44px}
+
+.wedding-page .hero{
+height:calc(100svh - 154px);
+min-height:510px;
+padding:30px 24px}
+
+.wedding-page .hero>.bg{
+object-position:center 25%}
+
+.wedding-page .hero-eyebrow{
+margin-bottom:16px;
+font-size:9px}
+
+.wedding-page .names{
+margin-bottom:0;
+font-size:58px}
+
+.wedding-page .hero .names{
+bottom:8px}
+
+.wedding-page .count{
+grid-template-columns:repeat(4,53px);
+gap:14px;
+margin-bottom:22px}
+
+.wedding-page .more span{
+display:none}
+
+.wedding-page .welcome{
+height:calc(100svh - 154px);
+min-height:540px;
+padding:0}
+
+.wedding-page .welcome>.bg{
+object-position:center 26%}
+
+.wedding-page .captioned-photo{
+scroll-margin-top:92px}
+
+.wedding-page .photo-caption{
+padding:24px}
+
+.wedding-page .photo-caption .band-text{
+font-size:30px}
+
+.wedding-page .welcome-note{
+padding-top:0;
+padding-bottom:56px}
+
+.wedding-page .countdown{
+padding-top:44px;
+padding-bottom:44px}
+
+.wedding-page .countdown .count{
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:12px}
+
+.wedding-page .countdown .count strong{
+font-size:30px}
+
+.wedding-page .greet{
+font-size:36px}
+
+.wedding-page .story,.wedding-page .panel{
+flex-direction:column;
+gap:48px;
+display:flex}
+
+.wedding-page .story-portrait,.wedding-page .panel>.bg{
+width:100%;
+position:static}
+
+.wedding-page .story-portrait img{
+aspect-ratio:4/5}
+
+.wedding-page .panel>.bg{
+aspect-ratio:3/2}
+
+.wedding-page .photo-band{
+height:calc(100svh - 154px);
+min-height:480px}
+
+.wedding-page .bridesmaid-grid{
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:12px;
+margin-bottom:32px}
+
+.wedding-page .bridesmaid-grid figcaption{
+margin-top:12px;
+font-size:17px}
+
+.wedding-page .bridesmaid-grid figcaption span{
+margin-top:5px;
+font-size:9px}
+
+.wedding-page .story .inner,.wedding-page .panel .inner{
+max-width:none}
+
+.wedding-page .day li{
+flex-direction:column;
+gap:6px;
+padding-left:38px}
+
+.wedding-page .day li>div:last-child{
+padding-top:0}
+
+.wedding-page .palette{
+gap:12px}
+
+.wedding-page .palette li{
+font-size:10px}
+
+.wedding-page .mosaic{
+gap:14px;
+margin-top:32px}
+
+.wedding-page #throwback .mosaic{
+grid-template-columns:1fr 1fr;
+gap:14px}
+
+.wedding-page .sign-names{
+font-size:38px}
+
+.wedding-page .pay{
+gap:12px}
+
+.wedding-page main.screen h1{
+font-size:48px}
+
+.wedding-page *,.wedding-page :before,.wedding-page :after{
+transition:none!important;
+animation:none!important}
+
+.wedding-page p:not(.band-text):not(.caption-script):not(.lead):not(.verse):not(.greet),.wedding-page li,.wedding-page label{
+font-family:var(--wedding-body)}
+
+.wedding-page section.panel{
+align-items:stretch;
+padding-top:0;
+padding-bottom:0;
+padding-left:0}
+
+.wedding-page section.panel>.bg{
+aspect-ratio:auto;
+height:100%;
+min-height:560px;
+position:static}
+
+.wedding-page section.panel .inner{
+padding:96px 0}
+
+.wedding-page section.panel{
+gap:0;
+padding:0}
+
+.wedding-page section.panel>.bg{
+aspect-ratio:3/2;
+height:auto;
+min-height:0}
+
+.wedding-page section.panel .inner{
+padding:48px 7%}
+
+.wedding-page .gift-caption{
+padding-bottom:0!important}
+
+.wedding-page section.gifts{
+padding-top:12px!important}
+
+.wedding-page .gift-caption{
+padding-top:10px!important}
+
+.wedding-page .photo-caption .caption-script{
+margin-bottom:36px}
+
+.wedding-page .closing{
+text-align:center}
+
+.wedding-page .closing .signoff{
+margin-bottom:0}
+
+.wedding-page .outline{
+text-align:center}
+
+.wedding-page .outline .inner{
+max-width:640px;
+margin:0 auto}
+
+.wedding-page .outline-list{
+border-top:1px solid var(--wedding-line,currentColor);
+margin:36px 0 0;
+padding:0;
+list-style:none}
+
+.wedding-page .outline-list{
+border-top:1px solid var(--wedding-line,color-mix(in oklab, currentColor 18%, transparent))}
+
+.wedding-page .outline-list li{
+border-bottom:1px solid var(--wedding-line,currentColor)}
+
+.wedding-page .outline-list li{
+border-bottom:1px solid var(--wedding-line,color-mix(in oklab, currentColor 18%, transparent))}
+
+.wedding-page .outline-list a{
+color:inherit;
+text-align:left;
+align-items:baseline;
+gap:22px;
+padding:20px 6px;
+text-decoration:none;
+transition:padding .3s,color .3s;
+display:flex}
+
+.wedding-page .outline-num{
+font-family:var(--wedding-body);
+letter-spacing:.16em;
+opacity:.55;
+font-variant-numeric:tabular-nums;
+font-size:13px}
+
+.wedding-page .outline-label{
+font-family:var(--wedding-display);
+letter-spacing:-.01em;
+flex:1;
+font-size:clamp(26px,3vw,34px);
+font-weight:400;
+line-height:1.15}
+
+.wedding-page .outline-arrow{
+opacity:.35;
+align-self:center;
+transition:opacity .3s,transform .3s}
+
+.wedding-page .outline-list a:hover,.wedding-page .outline-list a:focus-visible{
+color:var(--wedding-burgundy);
+padding-left:16px}
+
+.wedding-page .outline-list a:hover .outline-arrow,.wedding-page .outline-list a:focus-visible .outline-arrow{
+opacity:1;
+transform:translate(2px,-2px)}
+
+.wedding-page .outline-list a:hover .outline-label{
+font-style:italic}
+
+.wedding-page .outline-num{
+flex:none;
+width:2.4em}
+
+.wedding-page .story-toggle{
+text-align:center;
+margin-top:32px}
+
+.wedding-page #journey p,.wedding-page #details p,.wedding-page #stay p{
+text-align:justify;
+text-justify:inter-word;
+-webkit-hyphens:auto;
+hyphens:auto}
+
+.wedding-page #journey .story-chapter{
+border-top:1px solid var(--border);
+letter-spacing:0;
+grid-template-columns:48px minmax(0,1fr);
+align-items:baseline;
+gap:18px;
+margin:48px 0 24px;
+padding-top:24px;
+display:grid}
+
+.wedding-page #journey .chapter-number{
+font-family:var(--wedding-display);
+color:var(--accent);
+font-size:24px;
+font-style:italic;
+line-height:1.2}
+
+.wedding-page #journey .story-opening:first-letter{
+float:left;
+font-family:var(--wedding-display);
+color:var(--accent);
+margin:8px 10px 0 0;
+font-size:70px;
+line-height:.85}
+
+.wedding-page #journey .story-chapter{
+grid-template-columns:32px minmax(0,1fr);
+gap:12px;
+margin-top:36px;
+padding-top:20px;
+font-size:27px}
+
+.wedding-page #journey .chapter-number{
+font-size:22px}
+
+.wedding-page #journey .story-opening:first-letter{
+font-size:62px}
+
+.wedding-page #details .guest-calendar{
+text-align:center;
+margin:28px 0 0}
+
+.wedding-page #details .guest-label{
+text-align:center;
+color:var(--accent);
+justify-content:center;
+align-items:center;
+gap:10px;
+margin:0 0 16px;
+font-size:13px;
+display:flex}
+
+.wedding-page .guest-actions{
+flex-wrap:wrap;
+justify-content:center;
+gap:10px;
+display:flex}
+
+.wedding-page .guest-button{
+background:var(--background);
+height:auto;
+min-height:44px;
+color:var(--foreground);
+border-color:var(--border);
+font-family:var(--wedding-body);
+white-space:normal;
+border-radius:4px;
+padding:12px 16px;
+font-size:12px}
+
+.wedding-page .guest-button:hover{
+background:var(--secondary);
+color:var(--accent)}
+
+.wedding-page #details .guest-timezone{
+text-align:center;
+color:var(--muted-foreground);
+margin:14px 0 0;
+font-size:12px}
+
+.wedding-page .guest-map-links{
+flex-wrap:wrap;
+gap:4px 18px;
+margin-top:10px;
+display:flex}
+
+.wedding-page .guest-text-link{
+height:auto;
+min-height:44px;
+color:var(--accent);
+white-space:normal;
+text-underline-offset:4px;
+padding:6px 0;
+font-size:12px;
+font-weight:500;
+text-decoration:underline}
+
+.wedding-page .guest-text-link:hover{
+color:var(--foreground)}
+
+.wedding-page #details .guest-palette-label{
+text-align:left;
+color:var(--muted-foreground);
+margin:28px 0 0;
+font-size:12px}
+
+.wedding-page #details .guest-palette{
+gap:28px;
+max-width:640px;
+margin:20px 0 32px}
+
+.wedding-page #details .guest-palette li{
+text-align:center;
+align-items:center;
+gap:14px;
+font-size:12px}
+
+.wedding-page #details .guest-palette .swatch{
+border:1px solid var(--border);
+border-radius:50% 50% 0 0;
+height:110px}
+
+.wedding-page #stay .guest-neighborhood{
+border-top:1px solid var(--border);
+margin-top:56px;
+padding-top:8px}
+
+.wedding-page #stay .guest-places{
+margin:28px 0 0;
+padding:0;
+list-style:none}
+
+.wedding-page #stay .guest-places>li{
+border-top:1px solid var(--border);
+padding:28px 0}
+
+.wedding-page #stay .guest-place-title{
+color:var(--accent);
+align-items:center;
+gap:10px;
+font-size:12px;
+display:flex}
+
+.wedding-page #stay .guest-places h4{
+font-family:var(--wedding-display);
+margin:12px 0;
+font-size:28px;
+font-weight:400;
+line-height:1.2}
+
+.wedding-page #stay .guest-places p{
+margin-bottom:10px;
+font-size:14px}
+
+.wedding-page #stay .guest-places .guest-address{
+color:var(--muted-foreground);
+text-align:left;
+font-size:12px}
+
+.wedding-page .guest-place-links{
+flex-wrap:wrap;
+align-items:center;
+gap:4px 22px;
+display:flex}
+
+.wedding-page .guest-place-links .guest-map-links{
+margin-top:0}
+
+.wedding-page #details .guest-actions{
+grid-template-columns:1fr;
+display:grid}
+
+.wedding-page #details .guest-palette{
+gap:12px}
+
+.wedding-page #details .guest-palette .swatch{
+height:80px}
+
+.wedding-page #details .guest-palette li{
+font-size:10px}
+
+.wedding-page #rsvp .rsvp-kicker{
+color:var(--accent);
+margin:0 0 12px;
+font-size:11px;
+font-weight:500}
+
+.wedding-page #rsvp .rsvp-deadline{
+color:var(--muted-foreground);
+margin-bottom:36px;
+font-size:14px}
+
+.wedding-page #rsvp .rsvp-question{
+min-width:0;
+margin:0 0 30px;
+padding:0}
+
+.wedding-page #rsvp .rsvp-prompt{
+width:100%;
+font-family:var(--wedding-display);
+text-wrap:pretty;
+grid-template-columns:24px minmax(0,1fr);
+align-items:baseline;
+gap:12px;
+margin:0 0 14px;
+padding:0;
+font-size:25px;
+font-weight:400;
+line-height:1.25;
+display:grid}
+
+.wedding-page #rsvp .rsvp-number{
+font-family:var(--wedding-body);
+font-variant-numeric:tabular-nums;
+color:var(--accent);
+font-size:10px;
+font-weight:500}
+
+.wedding-page #rsvp input[type=text],.wedding-page #rsvp input[type=email],.wedding-page #rsvp textarea{
+background:var(--background);
+margin:0;
+padding:12px 10px;
+font-size:16px;
+line-height:1.65}
+
+.wedding-page #rsvp input[type=text],.wedding-page #rsvp input[type=email],.wedding-page #rsvp textarea{
+background:color-mix(in oklab, var(--background) 55%, transparent)}
+
+.wedding-page #rsvp input[type=text],.wedding-page #rsvp input[type=email],.wedding-page #rsvp textarea{
+border-bottom:1px solid var(--border);
+transition:border-color .18s,background-color .18s}
+
+.wedding-page #rsvp input[type=text]:focus,.wedding-page #rsvp input[type=email]:focus,.wedding-page #rsvp textarea:focus{
+border-bottom-color:var(--accent);
+background:var(--background)}
+
+.wedding-page #rsvp textarea{
+min-height:110px}
+
+.wedding-page #rsvp .choice{
+border-bottom:1px solid var(--border);
+cursor:pointer;
+gap:14px;
+min-height:48px;
+margin:0;
+padding:12px 10px;
+font-size:14px;
+line-height:1.6;
+transition:background-color .18s}
+
+.wedding-page #rsvp .choice:has(input:checked){
+background:var(--background)}
+
+.wedding-page #rsvp .choice:has(input:checked){
+background:color-mix(in oklab, var(--background) 70%, transparent)}
+
+.wedding-page #rsvp .choice:has(input:checked){
+color:var(--primary)}
+
+.wedding-page #rsvp .choice:has(input:focus-visible){
+outline:2px solid var(--ring);
+outline-offset:3px}
+
+.wedding-page #rsvp input[type=radio]{
+width:18px;
+height:18px;
+accent-color:var(--accent);
+flex:none;
+margin:0}
+
+.wedding-page #rsvp .send-reply{
+min-height:50px;
+margin-top:8px}
+
+.wedding-page #rsvp #rsvp-status{
+margin-bottom:0;
+line-height:1.7}
+
+.wedding-page #rsvp .rsvp-prompt{
+font-size:24px}
+
+.wedding-page #rsvp .rsvp-question{
+margin-bottom:28px}
+
+@media (width>=1500px){
+.wedding-page .hero>.bg{
+object-position:center 24%}
+}
+
+@media (width>=2000px){
+.wedding-page .hero{
+height:min(1000px,100svh - 132px);
+min-height:900px}
+}
+
+@media (width>=1500px){
+.wedding-page .screen:not(.hero){
+padding-left:max(7%,50% - 660px);
+padding-right:max(7%,50% - 660px)}
+}
+
+@media (width<=900px){
+.wedding-page .nav{
+padding:0 5%}
+.wedding-page .nav nav{
+gap:18px}
+.wedding-page .hero{
+padding:36px 6%}
+.wedding-page .names{
+font-size:66px}
+.wedding-page .screen{
+padding:72px 6%}
+.wedding-page .story,.wedding-page .panel{
+gap:6%}
+}
+
+@media (width<=600px){
+.wedding-page .nav{
+flex-direction:column;
+justify-content:center;
+gap:10px;
+height:92px;
+padding:10px 20px}
+.wedding-page .brand{
+font-size:23px}
+.wedding-page .nav nav{
+justify-content:center;
+gap:18px;
+width:100%}
+.wedding-page .nav nav a{
+font-size:10px}
+.wedding-page .nav .nav-rsvp{
+border:none;
+gap:4px;
+padding:0}
+.wedding-page .screen{
+padding:64px 24px;
+scroll-margin-top:92px}
+.wedding-page h2{
+margin-bottom:28px;
+font-size:44px}
+.wedding-page .hero{
+height:calc(100svh - 154px);
+min-height:510px;
+padding:30px 24px}
+.wedding-page .hero>.bg{
+object-position:center 25%}
+.wedding-page .hero-eyebrow{
+margin-bottom:16px;
+font-size:9px}
+.wedding-page .names{
+margin-bottom:0;
+font-size:58px}
+.wedding-page .hero .names{
+bottom:8px}
+.wedding-page .count{
+grid-template-columns:repeat(4,53px);
+gap:14px;
+margin-bottom:22px}
+.wedding-page .more span{
+display:none}
+.wedding-page .welcome{
+height:calc(100svh - 154px);
+min-height:540px;
+padding:0}
+.wedding-page .welcome>.bg{
+object-position:center 26%}
+.wedding-page .captioned-photo{
+scroll-margin-top:92px}
+.wedding-page .photo-caption{
+padding:24px}
+.wedding-page .photo-caption .band-text{
+font-size:30px}
+.wedding-page .welcome-note{
+padding-top:0;
+padding-bottom:56px}
+.wedding-page .countdown{
+padding-top:44px;
+padding-bottom:44px}
+.wedding-page .countdown .count{
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:12px}
+.wedding-page .countdown .count strong{
+font-size:30px}
+.wedding-page .greet{
+font-size:36px}
+.wedding-page .story,.wedding-page .panel{
+flex-direction:column;
+gap:48px;
+display:flex}
+.wedding-page .story-portrait,.wedding-page .panel>.bg{
+width:100%;
+position:static}
+.wedding-page .story-portrait img{
+aspect-ratio:4/5}
+.wedding-page .panel>.bg{
+aspect-ratio:3/2}
+.wedding-page .photo-band{
+height:calc(100svh - 154px);
+min-height:480px}
+.wedding-page .bridesmaid-grid{
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:12px;
+margin-bottom:32px}
+.wedding-page .bridesmaid-grid figcaption{
+margin-top:12px;
+font-size:17px}
+.wedding-page .bridesmaid-grid figcaption span{
+margin-top:5px;
+font-size:9px}
+.wedding-page .story .inner,.wedding-page .panel .inner{
+max-width:none}
+.wedding-page .day li{
+flex-direction:column;
+gap:6px;
+padding-left:38px}
+.wedding-page .day li>div:last-child{
+padding-top:0}
+.wedding-page .palette{
+gap:12px}
+.wedding-page .palette li{
+font-size:10px}
+.wedding-page .mosaic{
+gap:14px;
+margin-top:32px}
+.wedding-page #throwback .mosaic{
+grid-template-columns:1fr 1fr;
+gap:14px}
+.wedding-page .sign-names{
+font-size:38px}
+.wedding-page .pay{
+gap:12px}
+.wedding-page main.screen h1{
+font-size:48px}
+}
+
+@media (prefers-reduced-motion:reduce){
+.wedding-page *,.wedding-page :before,.wedding-page :after{
+transition:none!important;
+animation:none!important}
+}
+
+@media (width<=600px){
+.wedding-page section.panel{
+gap:0;
+padding:0}
+.wedding-page section.panel>.bg{
+aspect-ratio:3/2;
+height:auto;
+min-height:0}
+.wedding-page section.panel .inner{
+padding:48px 7%}
+}
+
+@media (width<=600px){
+.wedding-page #journey .story-chapter{
+grid-template-columns:32px minmax(0,1fr);
+gap:12px;
+margin-top:36px;
+padding-top:20px;
+font-size:27px}
+.wedding-page #journey .chapter-number{
+font-size:22px}
+.wedding-page #journey .story-opening:first-letter{
+font-size:62px}
+}
+
+@media (width<=600px){
+.wedding-page #details .guest-actions{
+grid-template-columns:1fr;
+display:grid}
+.wedding-page #details .guest-palette{
+gap:12px}
+.wedding-page #details .guest-palette .swatch{
+height:80px}
+.wedding-page #details .guest-palette li{
+font-size:10px}
+}
+
+@media (width<=600px){
+.wedding-page #rsvp .rsvp-prompt{
+font-size:24px}
+.wedding-page #rsvp .rsvp-question{
+margin-bottom:28px}
+}

@@ -1,0 +1,530 @@
+{
+  "meta": {
+    "title": "GEOVIC: George and Victoria",
+    "description": "Celebrate George and Victoria’s wedding on June 19, 2027 in Lexington and Georgetown, Kentucky. Explore their story, wedding details, and RSVP.",
+    "og": {
+      "title": "GEOVIC: George and Victoria",
+      "description": "Join George and Victoria for their wedding celebration on June 19, 2027 in Kentucky.",
+      "type": "website",
+      "image": "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_4h6yr6wvvf9q4amm3524bgvdzm/f31f285dbbc27a062e6cf340e68d74e1_1796916549262.png"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "GEOVIC: George and Victoria",
+      "description": "Join George and Victoria for their wedding celebration on June 19, 2027 in Kentucky.",
+      "image": "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_4h6yr6wvvf9q4amm3524bgvdzm/f31f285dbbc27a062e6cf340e68d74e1_1796916549262.png"
+    }
+  },
+  "nav": [
+    {
+      "label": "GEOVIC",
+      "href": "#home"
+    },
+    {
+      "label": "Welcome",
+      "href": "#welcome"
+    },
+    {
+      "label": "Journey",
+      "href": "#journey"
+    },
+    {
+      "label": "Details",
+      "href": "#details"
+    },
+    {
+      "label": "RSVP",
+      "href": "#rsvp"
+    }
+  ],
+  "hero": {
+    "names": [
+      "George",
+      "Victoria"
+    ],
+    "imageSrc": "/site-assets/120a9aeef8d31ed0.jpg",
+    "imageAlt": "George and Victoria standing together in kente",
+    "dateLine": "June 19, 2027 · Lexington & Georgetown, Kentucky",
+    "cta": {
+      "label": "Our next chapter",
+      "href": "#welcome",
+      "ariaLabel": "Scroll"
+    }
+  },
+  "welcome": {
+    "imageSrc": "/site-assets/couple-welcome.jpeg",
+    "imageAlt": "George and Victoria smiling at each other on a staircase",
+    "greeting": "We would be honored to celebrate with you.",
+    "lead": "From church camp to forever.",
+    "paragraphs": [
+      "God has been writing our story longer than we knew. Friendship came first. Courage took a while. And the chapter we thought had closed opened again.",
+      "Thank you for being here as we begin this next chapter, together."
+    ]
+  },
+  "countdown": {
+    "label": "Counting down to June 19, 2027",
+    "units": [
+      "Days",
+      "Hours",
+      "Minutes",
+      "Seconds"
+    ]
+  },
+  "outline": {
+    "kicker": "The Celebration",
+    "heading": "Order of Events",
+    "items": [
+      {
+        "num": "01",
+        "label": "Our Story",
+        "href": "#journey"
+      },
+      {
+        "num": "02",
+        "label": "Wedding Details",
+        "href": "#details"
+      },
+      {
+        "num": "03",
+        "label": "Where to Stay",
+        "href": "#stay"
+      },
+      {
+        "num": "04",
+        "label": "Our Wedding Party",
+        "href": "/bridalhtml-3a6a09d13fb4ee8e"
+      },
+      {
+        "num": "05",
+        "label": "RSVP",
+        "href": "#rsvp"
+      },
+      {
+        "num": "06",
+        "label": "Gift",
+        "href": "#gifts"
+      }
+    ]
+  },
+  "photoBand": {
+    "text": "Two paths. One beautiful story.",
+    "imageSrc": "/site-assets/c345f464da00a331.jpg"
+  },
+  "journey": {
+    "heading": "Our Journey",
+    "chapters": [
+      {
+        "roman": "I",
+        "title": "Where Our Story Began",
+        "inStoryMore": false,
+        "opening": "Our story began in Ghana. We attended different branches of the same church, but church camp meetings often brought us into the same circle. Over time, conversations, laughter, and shared moments turned familiar faces into friendship, long before anything romantic began.",
+        "voices": [],
+        "sharedClosing": null
+      },
+      {
+        "roman": "II",
+        "title": "When Did We Realize This Was Something Real?",
+        "inStoryMore": false,
+        "opening": null,
+        "voices": [
+          {
+            "speaker": "George",
+            "speakerKey": "george",
+            "paragraphs": [
+              "We connected on Facebook around 2017 while I was outside the country, but honestly, everything was pretty casual. We would check in, chat here and there, and that was about it.",
+              "Then came another church camp meeting in December 2019. I saw her again, and suddenly some old thoughts came right back. Of course, I still could not say what was actually on my mind, so the best I could do was walk over and ask for a picture. 📸",
+              "By January 2020, I finally gathered enough courage to tell her what my intentions were. And guess what? She took her sweet time! 😅 So I gave her the space to think about it. Then COVID happened, and somehow that unexpected season became a turning point for us."
+            ]
+          },
+          {
+            "speaker": "Victoria",
+            "speakerKey": "victoria",
+            "paragraphs": [
+              "Unfortunately for George, his timing was not exactly perfect. At that point, chemical engineering was already giving me enough trouble, and I really was not looking to add another thing to my plate. So yes, when he told me his intentions, I took my time.",
+              "Then COVID changed everything. School went on a long break, life slowed down, and suddenly we had more time to talk and actually get to know each other beyond the casual conversations we had shared before. Somewhere in all of that, I realized, Charlie, a girl cannot live by chemical engineering alone! 😂 So I gave it some thought and eventually said, 'Why not?' 💜"
+            ]
+          }
+        ],
+        "sharedClosing": null
+      },
+      {
+        "roman": "III",
+        "title": "What Has Our Journey Taught Us?",
+        "inStoryMore": true,
+        "opening": null,
+        "voices": [
+          {
+            "speaker": "George",
+            "speakerKey": "george",
+            "paragraphs": [
+              "For me, one of the most meaningful parts of our journey has been learning what it means to truly fight for something I cherish. Things did not always unfold the way I imagined they would, and there were moments when the journey took turns I never expected. But through it all, I learned that love is not only about enjoying the beautiful moments; sometimes it is also about patience, perseverance, growth, and choosing not to give up on something that still means so much to you.",
+              "Looking back, I appreciate the journey because it has taught me that some things are worth waiting for, working through, and holding on to."
+            ]
+          },
+          {
+            "speaker": "Victoria",
+            "speakerKey": "victoria",
+            "paragraphs": [
+              "For me, our story has been about learning to trust God's timing. There was a season when I was completely convinced that our chapter had ended. I had made peace with moving forward and never imagined that our paths would lead back to each other.",
+              "Yet life unfolded differently. After time apart and taking different paths, we somehow found ourselves in the same city again. ✨ The more I look back at how everything came together, the harder it is for me to see it as coincidence.",
+              "Our journey has taught me that sometimes God's plans only make sense in hindsight. What I once thought was completely over became something I was being given the chance to see differently."
+            ]
+          }
+        ],
+        "sharedClosing": null
+      },
+      {
+        "roman": "IV",
+        "title": "What Are We Most Looking Forward to About Marriage?",
+        "inStoryMore": true,
+        "opening": null,
+        "voices": [
+          {
+            "speaker": "George",
+            "speakerKey": "george",
+            "paragraphs": [
+              "I am looking forward to having my best friend beside me as we build the life we have talked about and prayed for. From the big milestones to the ordinary days, I am excited to keep growing together, supporting each other, and creating a home that truly feels like ours."
+            ]
+          },
+          {
+            "speaker": "Victoria",
+            "speakerKey": "victoria",
+            "paragraphs": [
+              "For me, I am looking forward to experiencing life together in a completely new way. I am excited for the everyday moments, building our home, growing in faith together, supporting each other's dreams, and seeing where God leads our family and our future."
+            ]
+          }
+        ],
+        "sharedClosing": "We know marriage will bring new seasons, new lessons, and plenty of adventures. We are simply excited that this time, we get to walk through them together."
+      }
+    ],
+    "verse": {
+      "text": "Trust in the Lord with all thine heart... and he shall direct thy paths.",
+      "cite": "Proverbs 3:5-6",
+      "inStoryMore": true
+    },
+    "toggle": {
+      "expandLabel": "Read the full story",
+      "collapseLabel": "Show less",
+      "collapsedRegionId": "story-more"
+    }
+  },
+  "throwback": {
+    "heading": "A Little Throwback",
+    "imageCount": 4,
+    "images": [
+      {
+        "src": "/site-assets/0e1ab9ffa0896a5b.jpg",
+        "alt": "An earlier photo of George and Victoria"
+      },
+      {
+        "src": "/site-assets/8b68a33c95483731.jpg",
+        "alt": "George and Victoria smiling together"
+      },
+      {
+        "src": "/site-assets/d75d1e4520572e22.jpg",
+        "alt": "George and Victoria smiling indoors"
+      },
+      {
+        "src": "/site-assets/a845749cd4b2ca2d.jpg",
+        "alt": "George and Victoria horseback riding on the beach"
+      }
+    ]
+  },
+  "details": {
+    "heading": "Wedding Details",
+    "date": "Saturday, June 19, 2027",
+    "eventWindow": "2:00–8:00 PM · Eastern Time",
+    "calendar": {
+      "label": "Save the date",
+      "links": [
+        {
+          "label": "Google Calendar",
+          "href": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=George+%26+Victoria%E2%80%99s+Wedding&dates=20270619T180000Z%2F20270620T000000Z&ctz=America%2FNew_York&details=Saturday%2C+June+19%2C+2027.+All+times+Eastern.+Ceremony%3A+2%3A00%E2%80%933%3A30+PM+at+2009+Family+Circle%2C+Lexington%2C+Kentucky+40505.+Travel+to+Georgetown%3A+3%3A30%E2%80%934%3A15+PM.+Cocktail+hour%3A+4%3A15%E2%80%935%3A00+PM+in+Georgetown%2C+Kentucky.+Reception%3A+5%3A00%E2%80%938%3A00+PM+in+Georgetown%2C+Kentucky.&location=2009+Family+Circle%2C+Lexington%2C+Kentucky+40505",
+          "hrefDecoded": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=George+&+Victoria’s+Wedding&dates=20270619T180000Z/20270620T000000Z&ctz=America/New_York&details=Saturday,+June+19,+2027.+All+times+Eastern.+Ceremony:+2:00–3:30+PM+at+2009+Family+Circle,+Lexington,+Kentucky+40505.+Travel+to+Georgetown:+3:30–4:15+PM.+Cocktail+hour:+4:15–5:00+PM+in+Georgetown,+Kentucky.+Reception:+5:00–8:00+PM+in+Georgetown,+Kentucky.&location=2009+Family+Circle,+Lexington,+Kentucky+40505"
+        },
+        {
+          "label": "Apple Calendar",
+          "href": "data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-%2F%2FGEOVIC%2F%2FWedding%2F%2FEN%0D%0ACALSCALE%3AGREGORIAN%0D%0AMETHOD%3APUBLISH%0D%0ABEGIN%3AVEVENT%0D%0AUID%3Ageovic-wedding-20270619%40geovic-forever-celebration.lovable.app%0D%0ADTSTAMP%3A20261210T000000Z%0D%0ADTSTART%3A20270619T180000Z%0D%0ADTEND%3A20270620T000000Z%0D%0ASUMMARY%3AGeorge%20%26%20Victoria%E2%80%99s%20Wedding%0D%0ALOCATION%3A2009%20Family%20Circle%5C%2C%20Lexington%5C%2C%20Kentucky%2040505%0D%0ADESCRIPTION%3ASaturday%5C%2C%20June%2019%5C%2C%202027.%20All%20times%20Eastern.%20Ceremony%3A%202%3A00%E2%80%93%0D%0A%203%3A30%20PM%20at%202009%20Family%20Circle%5C%2C%20Lexington%5C%2C%20Kentucky%2040505.%20Travel%20to%20Geor%0D%0A%20getown%3A%203%3A30%E2%80%934%3A15%20PM.%20Cocktail%20hour%3A%204%3A15%E2%80%935%3A00%20PM%20in%20Georgetown%5C%2C%20Kent%0D%0A%20ucky.%20Reception%3A%205%3A00%E2%80%938%3A00%20PM%20in%20Georgetown%5C%2C%20Kentucky.%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A",
+          "hrefDecoded": "data:text/calendar;charset=utf-8,BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//GEOVIC//Wedding//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:geovic-wedding-20270619@geovic-forever-celebration.lovable.app\r\nDTSTAMP:20261210T000000Z\r\nDTSTART:20270619T180000Z\r\nDTEND:20270620T000000Z\r\nSUMMARY:George & Victoria’s Wedding\r\nLOCATION:2009 Family Circle\\, Lexington\\, Kentucky 40505\r\nDESCRIPTION:Saturday\\, June 19\\, 2027. All times Eastern. Ceremony: 2:00–\r\n 3:30 PM at 2009 Family Circle\\, Lexington\\, Kentucky 40505. Travel to Geor\r\n getown: 3:30–4:15 PM. Cocktail hour: 4:15–5:00 PM in Georgetown\\, Kent\r\n ucky. Reception: 5:00–8:00 PM in Georgetown\\, Kentucky.\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        },
+        {
+          "label": "Outlook",
+          "href": "https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=George+%26+Victoria%E2%80%99s+Wedding&startdt=2027-06-19T18%3A00%3A00Z&enddt=2027-06-20T00%3A00%3A00Z&body=Saturday%2C+June+19%2C+2027.+All+times+Eastern.+Ceremony%3A+2%3A00%E2%80%933%3A30+PM+at+2009+Family+Circle%2C+Lexington%2C+Kentucky+40505.+Travel+to+Georgetown%3A+3%3A30%E2%80%934%3A15+PM.+Cocktail+hour%3A+4%3A15%E2%80%935%3A00+PM+in+Georgetown%2C+Kentucky.+Reception%3A+5%3A00%E2%80%938%3A00+PM+in+Georgetown%2C+Kentucky.&location=2009+Family+Circle%2C+Lexington%2C+Kentucky+40505",
+          "hrefDecoded": "https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=George+&+Victoria’s+Wedding&startdt=2027-06-19T18:00:00Z&enddt=2027-06-20T00:00:00Z&body=Saturday,+June+19,+2027.+All+times+Eastern.+Ceremony:+2:00–3:30+PM+at+2009+Family+Circle,+Lexington,+Kentucky+40505.+Travel+to+Georgetown:+3:30–4:15+PM.+Cocktail+hour:+4:15–5:00+PM+in+Georgetown,+Kentucky.+Reception:+5:00–8:00+PM+in+Georgetown,+Kentucky.&location=2009+Family+Circle,+Lexington,+Kentucky+40505"
+        }
+      ]
+    },
+    "timeline": [
+      {
+        "title": "Ceremony",
+        "time": "2:00–3:30 PM",
+        "locationLines": [
+          "2009 Family Circle",
+          "Lexington, Kentucky 40505"
+        ],
+        "mapLinks": [
+          {
+            "label": "Google Maps",
+            "href": "https://www.google.com/maps/search/?api=1&query=2009+Family+Circle%2C+Lexington%2C+Kentucky+40505",
+            "hrefDecoded": "https://www.google.com/maps/search/?api=1&query=2009+Family+Circle,+Lexington,+Kentucky+40505"
+          },
+          {
+            "label": "Apple Maps",
+            "href": "https://maps.apple.com/?q=2009+Family+Circle%2C+Lexington%2C+Kentucky+40505",
+            "hrefDecoded": "https://maps.apple.com/?q=2009+Family+Circle,+Lexington,+Kentucky+40505"
+          }
+        ]
+      },
+      {
+        "title": "Travel window",
+        "time": "3:30–4:15 PM",
+        "locationLines": [
+          "Lexington to Georgetown"
+        ],
+        "mapLinks": []
+      },
+      {
+        "title": "Cocktail hour",
+        "time": "4:15–5:00 PM",
+        "locationLines": [
+          "Georgetown, Kentucky"
+        ],
+        "mapLinks": []
+      },
+      {
+        "title": "Reception",
+        "time": "5:00–8:00 PM",
+        "locationLines": [
+          "Georgetown, Kentucky"
+        ],
+        "mapLinks": []
+      }
+    ],
+    "dressCodeHeading": "Dress Code: Formal",
+    "dressCodeBody": "Please wear what makes you feel your best. Our color palette is simply inspiration, not a requirement. If you would like to coordinate with the celebration, we suggest:",
+    "paletteLabel": "The celebration palette",
+    "paletteColors": [
+      {
+        "name": "Champagne",
+        "swatchClass": "champagne"
+      },
+      {
+        "name": "Navy",
+        "swatchClass": "navy"
+      },
+      {
+        "name": "Terracotta",
+        "swatchClass": "terracotta"
+      },
+      {
+        "name": "Burgundy",
+        "swatchClass": "burgundy"
+      }
+    ],
+    "paletteReservedNote": "We kindly ask that purple, mauve, turquoise, and white be reserved for the wedding party."
+  },
+  "stay": {
+    "heading": "Travel & Stay",
+    "parking": "Complimentary parking is available at both venues.",
+    "introParagraphs": [
+      "We're so excited to welcome you to Lexington, Kentucky!"
+    ],
+    "whereToStay": {
+      "heading": "Where to Stay",
+      "paragraphs": [
+        "For your convenience, we recommend staying in the Hamburg / East Lexington area, close to the venue."
+      ],
+      "hotels": [
+        {
+          "name": "Holiday Inn Express & Suites Lexington – Hamburg Area",
+          "url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/lexington/lexsl/hoteldetail"
+        },
+        {
+          "name": "Hampton Inn I-75 Lexington/Hamburg Area",
+          "url": "https://www.hilton.com/en/hotels/lexehhx-hampton-i-75-lexington-hamburg-area/"
+        },
+        {
+          "name": "Residence Inn by Marriott Lexington South/Hamburg Place",
+          "url": "https://www.marriott.com/en-us/hotels/lexri-residence-inn-lexington-south-hamburg-place/overview/"
+        },
+        {
+          "name": "GuestHouse Lexington",
+          "url": "https://www.guesthouselexington.com/"
+        }
+      ]
+    },
+    "airbnb": {
+      "heading": "Prefer an Airbnb?",
+      "paragraphs": [
+        "If you prefer the comfort of a home away from home, there are many Airbnb options throughout Lexington. For a convenient stay, we recommend searching in the Hamburg / East Lexington area.",
+        "We encourage our out-of-town guests to make their accommodations early as the date approaches.",
+        "We can't wait to celebrate with you!"
+      ],
+      "exploreLink": {
+        "label": "Explore Airbnbs",
+        "url": "https://www.airbnb.com/lexington-ky/stays"
+      }
+    },
+    "outroParagraphs": [
+      "We encourage our out-of-town guests to make their accommodations early as the date approaches.",
+      "We can't wait to celebrate with you!"
+    ],
+    "neighborhood": {
+      "heading": "Around the Neighborhood",
+      "places": [
+        {
+          "category": "Coffee",
+          "name": "Old School Coffee · Hamburg",
+          "description": "A local coffee stop in Hamburg for a relaxed start to the day.",
+          "address": "2304 Sir Barton Way, Lexington, KY 40509",
+          "website": "https://www.oldschoolcoffeelex.com/",
+          "mapLinks": [
+            {
+              "label": "Google Maps",
+              "href": "https://www.google.com/maps/search/?api=1&query=Old+School+Coffee+%C2%B7+Hamburg%2C+2304+Sir+Barton+Way%2C+Lexington%2C+KY+40509",
+              "hrefDecoded": "https://www.google.com/maps/search/?api=1&query=Old+School+Coffee+·+Hamburg,+2304+Sir+Barton+Way,+Lexington,+KY+40509"
+            },
+            {
+              "label": "Apple Maps",
+              "href": "https://maps.apple.com/?q=Old+School+Coffee+%C2%B7+Hamburg%2C+2304+Sir+Barton+Way%2C+Lexington%2C+KY+40509",
+              "hrefDecoded": "https://maps.apple.com/?q=Old+School+Coffee+·+Hamburg,+2304+Sir+Barton+Way,+Lexington,+KY+40509"
+            }
+          ]
+        },
+        {
+          "category": "Dining",
+          "name": "Malone’s · Hamburg",
+          "description": "A Lexington steakhouse for dinner with family and friends.",
+          "address": "1920 Pleasant Ridge Drive, Lexington, KY 40509",
+          "website": "https://bluegrasshospitality.com/malones/",
+          "mapLinks": [
+            {
+              "label": "Google Maps",
+              "href": "https://www.google.com/maps/search/?api=1&query=Malone%E2%80%99s+%C2%B7+Hamburg%2C+1920+Pleasant+Ridge+Drive%2C+Lexington%2C+KY+40509",
+              "hrefDecoded": "https://www.google.com/maps/search/?api=1&query=Malone’s+·+Hamburg,+1920+Pleasant+Ridge+Drive,+Lexington,+KY+40509"
+            },
+            {
+              "label": "Apple Maps",
+              "href": "https://maps.apple.com/?q=Malone%E2%80%99s+%C2%B7+Hamburg%2C+1920+Pleasant+Ridge+Drive%2C+Lexington%2C+KY+40509",
+              "hrefDecoded": "https://maps.apple.com/?q=Malone’s+·+Hamburg,+1920+Pleasant+Ridge+Drive,+Lexington,+KY+40509"
+            }
+          ]
+        },
+        {
+          "category": "Explore",
+          "name": "Jacobson Park",
+          "description": "Enjoy a little fresh air at this east Lexington park with a reservoir and open playfields.",
+          "address": "4001 Athens-Boonesboro Road, Lexington, KY 40509",
+          "website": "https://www.lexingtonky.gov/playing/parks-natural-areas/jacobson-park",
+          "mapLinks": [
+            {
+              "label": "Google Maps",
+              "href": "https://www.google.com/maps/search/?api=1&query=Jacobson+Park%2C+4001+Athens-Boonesboro+Road%2C+Lexington%2C+KY+40509",
+              "hrefDecoded": "https://www.google.com/maps/search/?api=1&query=Jacobson+Park,+4001+Athens-Boonesboro+Road,+Lexington,+KY+40509"
+            },
+            {
+              "label": "Apple Maps",
+              "href": "https://maps.apple.com/?q=Jacobson+Park%2C+4001+Athens-Boonesboro+Road%2C+Lexington%2C+KY+40509",
+              "hrefDecoded": "https://maps.apple.com/?q=Jacobson+Park,+4001+Athens-Boonesboro+Road,+Lexington,+KY+40509"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rsvp": {
+    "kicker": "Kindly Respond",
+    "heading": "RSVP",
+    "deadline": "Please reply by May 10, 2027.",
+    "submitButtonLabel": "Send RSVP",
+    "questions": [
+      {
+        "number": "01",
+        "prompt": "Your name",
+        "name": "guest",
+        "inputType": "text",
+        "required": true
+      },
+      {
+        "number": "02",
+        "prompt": "Your email",
+        "name": "email",
+        "inputType": "email",
+        "required": true
+      },
+      {
+        "number": "03",
+        "prompt": "Will you be joining us?",
+        "name": "join",
+        "options": [
+          {
+            "label": "Yes, I will be there",
+            "value": "yes"
+          },
+          {
+            "label": "No, I can't make it",
+            "value": "no"
+          }
+        ]
+      },
+      {
+        "number": "04",
+        "prompt": "Do you have any food allergies or dietary restrictions we should be aware of?",
+        "name": "diet",
+        "inputType": "textarea",
+        "required": false
+      },
+      {
+        "number": "05",
+        "prompt": "Will you need transportation to the reception venue?",
+        "name": "ride",
+        "options": [
+          {
+            "label": "Yes",
+            "value": "yes"
+          },
+          {
+            "label": "No",
+            "value": "no"
+          }
+        ]
+      }
+    ],
+    "imageSrc": "/site-assets/couple-rsvp.jpeg",
+    "imageAlt": "George and Victoria holding hands outside the courthouse",
+    "endpoint": "https://script.google.com/macros/s/AKfycby0Jr2vFQhBZ9bWBXB2im5DfTHzayRsSIQEQ1sSkgjGTxyizYnMLNiG6ciJW0Q0kcD0jg/exec",
+    "localStorageKey": "geovic-rsvp-id"
+  },
+  "gifts": {
+    "captionScript": "Written In The Stars",
+    "captionHeading": "With Love & Gratitude",
+    "imageSrc": "/site-assets/couple-gifts.jpeg",
+    "paragraphs": [
+      "Your love, prayers, and presence as we celebrate this special day mean so much to us.",
+      "For those who wish to extend a gift, we have included our gifting details below.",
+      "Your kindness and generosity are truly appreciated."
+    ],
+    "zelle": {
+      "name": "Victoria Bessah",
+      "phone": "(859) 489-0926",
+      "telHref": "tel:+18594890926"
+    },
+    "cashApp": {
+      "handle": "$GeorgeAmissah5",
+      "url": "https://cash.app/$GeorgeAmissah5"
+    }
+  },
+  "closing": {
+    "names": "George & Victoria",
+    "date": "JUNE 19, 2027",
+    "bridalCta": {
+      "label": "Meet the bridal team",
+      "href": "/bridalhtml-3a6a09d13fb4ee8e"
+    }
+  },
+  "bridalPage": {
+    "presentInIndexHtml": false,
+    "path": "/bridalhtml-3a6a09d13fb4ee8e",
+    "note": "Wedding party members live on a separate route; see bridal-content.json"
+  }
+}

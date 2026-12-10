@@ -1,0 +1,102 @@
+{
+  "sourceUrl": "https://geovicforever.com/bridalhtml-3a6a09d13fb4ee8e",
+  "meta": {
+    "title": "Bridal Team — GEOVIC",
+    "description": "Meet the bridal team celebrating George and Victoria’s wedding.",
+    "og": {
+      "title": "Bridal Team — GEOVIC",
+      "description": "George and Victoria’s bridal team and wedding celebration."
+    }
+  },
+  "nav": [
+    {
+      "label": "GEOVIC",
+      "href": "/#home"
+    },
+    {
+      "label": "Welcome",
+      "href": "/#welcome"
+    },
+    {
+      "label": "Journey",
+      "href": "/#journey"
+    },
+    {
+      "label": "Details",
+      "href": "/#details"
+    },
+    {
+      "label": "RSVP",
+      "href": "/#rsvp"
+    }
+  ],
+  "page": {
+    "heading": "Bridal Team",
+    "sectionHeadings": [
+      "Bridesmaids",
+      "Groomsmen"
+    ],
+    "backLink": {
+      "label": "Back",
+      "href": "/#throwback"
+    }
+  },
+  "bridesmaids": [
+    {
+      "name": "Rhoda",
+      "role": "Maid of Honor",
+      "imageSrc": "/party/rhoda.jpeg",
+      "imageAlt": "Rhoda, maid of honor",
+      "figureClass": [
+        "f-rhoda"
+      ]
+    },
+    {
+      "name": "Wendy",
+      "role": "Bridesmaid",
+      "imageSrc": "/party/wendy.jpeg",
+      "imageAlt": "Wendy, bridesmaid",
+      "figureClass": [
+        "f-wendy"
+      ]
+    },
+    {
+      "name": "Juanita",
+      "role": "Bridesmaid",
+      "imageSrc": "/party/juanita.jpeg",
+      "imageAlt": "Juanita, bridesmaid",
+      "figureClass": [
+        "f-juanita"
+      ]
+    }
+  ],
+  "groomsmen": [
+    {
+      "name": "Albert",
+      "role": "Groomsman",
+      "imageSrc": "/party/albert.jpeg",
+      "imageAlt": "Albert, groomsman",
+      "figureClass": [
+        "f-albert"
+      ]
+    },
+    {
+      "name": "Frank",
+      "role": "Groomsman",
+      "imageSrc": "/party/frank.jpeg",
+      "imageAlt": "Frank, groomsman",
+      "figureClass": [
+        "f-frank"
+      ]
+    },
+    {
+      "name": "Lawrence",
+      "role": "Groomsman",
+      "imageSrc": "/party/lawrence.jpeg",
+      "imageAlt": "Lawrence, groomsman",
+      "figureClass": [
+        "f-lawrence"
+      ]
+    }
+  ]
+}
