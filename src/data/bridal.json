@@ -64,6 +64,15 @@
   ],
   "groomsmen": [
     {
+      "name": "Andrew",
+      "role": "Best Man",
+      "imageSrc": "/party/best-man.jpeg",
+      "imageAlt": "Andrew, best man",
+      "figureClass": [
+        "f-andrew"
+      ]
+    },
+    {
       "name": "Albert",
       "role": "Groomsman",
       "imageSrc": "/party/albert.jpeg",
