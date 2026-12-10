@@ -36,12 +36,7 @@
     ],
     "imageSrc": "/site-assets/120a9aeef8d31ed0.jpg",
     "imageAlt": "George and Victoria standing together in kente",
-    "dateLine": "June 19, 2027 · Lexington & Georgetown, Kentucky",
-    "cta": {
-      "label": "Our next chapter",
-      "href": "#welcome",
-      "ariaLabel": "Scroll"
-    }
+    "dateLine": "June 19, 2027 · Lexington & Georgetown, Kentucky"
   },
   "welcome": {
     "imageSrc": "/site-assets/couple-welcome.jpeg",
