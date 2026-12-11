@@ -60,6 +60,15 @@
       "figureClass": [
         "f-juanita"
       ]
+    },
+    {
+      "name": "Ewurabena",
+      "role": "Bridesmaid",
+      "imageSrc": "/party/ewurabena.jpeg",
+      "imageAlt": "Ewurabena, bridesmaid",
+      "figureClass": [
+        "f-ewurabena"
+      ]
     }
   ],
   "groomsmen": [

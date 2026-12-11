@@ -880,6 +880,16 @@ object-position:center top;
 transform-origin:50% 14%;
 transform:scale(3.2)}
 
+.wedding-page .f-ewurabena .ph{
+aspect-ratio:4/5;
+border-radius:50%;
+overflow:hidden}
+
+.wedding-page .f-ewurabena .ph img{
+object-position:center 22%;
+transform-origin:78% 36%;
+transform:scale(1.8)}
+
 .wedding-page .f-frank .ph{
 aspect-ratio:4/5;
 border-radius:50%;
