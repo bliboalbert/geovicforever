@@ -200,8 +200,12 @@ padding:28px 7%}
 .wedding-page .photo-caption p,.wedding-page .photo-caption h2{
 margin:0}
 
+.wedding-page .photo-caption h2{
+white-space:nowrap}
+
 .wedding-page .photo-caption .band-text{
 font-family:var(--wedding-display);
+text-align:center;
 text-wrap:balance;
 font-size:40px;
 font-style:italic;
@@ -1048,7 +1052,7 @@ margin:0}
 text-align:center;
 margin-top:32px}
 
-.wedding-page #journey p,.wedding-page #details p,.wedding-page #stay p{
+.wedding-page #journey p:not(.band-text),.wedding-page #details p,.wedding-page #stay p{
 text-align:justify;
 text-justify:inter-word;
 -webkit-hyphens:auto;
@@ -1396,8 +1400,13 @@ object-position:center 26%}
 scroll-margin-top:92px}
 .wedding-page .photo-caption{
 padding:24px}
+.wedding-page .photo-caption h2{
+font-size:clamp(26px,7.2vw,36px);
+letter-spacing:-.02em;
+margin-bottom:0}
 .wedding-page .photo-caption .band-text{
-font-size:30px}
+font-size:30px;
+text-align:center}
 .wedding-page .welcome-note{
 padding-top:0;
 padding-bottom:56px}
