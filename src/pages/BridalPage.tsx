@@ -7,6 +7,52 @@ import {
   setActiveOutlineSection,
 } from '../lib/outlineAccess'
 
+type PartyPerson = (typeof bridal.bridesmaids)[number]
+
+function PartyFigure({ person }: { person: PartyPerson }) {
+  return (
+    <figure className={person.figureClass.join(' ')}>
+      <div className="ph">
+        <img src={person.imageSrc} alt={person.imageAlt} />
+      </div>
+      <figcaption>
+        {person.name}
+        <span>{person.role}</span>
+      </figcaption>
+    </figure>
+  )
+}
+
+function PartySection({
+  heading,
+  headingClassName,
+  people,
+}: {
+  heading: string
+  headingClassName?: string
+  people: PartyPerson[]
+}) {
+  const [featured, ...rest] = people
+
+  return (
+    <>
+      <h2 className={headingClassName ?? 'bridal-heading'}>{heading}</h2>
+      {featured && (
+        <div className="bridesmaid-grid bridesmaid-featured">
+          <PartyFigure person={featured} />
+        </div>
+      )}
+      {rest.length > 0 && (
+        <div className="bridesmaid-grid">
+          {rest.map((person) => (
+            <PartyFigure key={person.name} person={person} />
+          ))}
+        </div>
+      )}
+    </>
+  )
+}
+
 export default function BridalPage() {
   const next = getNextOutlineItem('bridal')
 
@@ -22,43 +68,15 @@ export default function BridalPage() {
         <div className="inner">
           <h1>{bridal.page.heading}</h1>
 
-          <h2 className="bridal-heading">{bridal.page.sectionHeadings[0]}</h2>
-          <div className="bridesmaid-grid">
-            {bridal.bridesmaids.map((person) => (
-              <figure
-                key={person.name}
-                className={person.figureClass.join(' ')}
-              >
-                <div className="ph">
-                  <img src={person.imageSrc} alt={person.imageAlt} />
-                </div>
-                <figcaption>
-                  {person.name}
-                  <span>{person.role}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-
-          <h2 className="bridal-heading bridal-heading-later">
-            {bridal.page.sectionHeadings[1]}
-          </h2>
-          <div className="bridesmaid-grid">
-            {bridal.groomsmen.map((person) => (
-              <figure
-                key={person.name}
-                className={person.figureClass.join(' ')}
-              >
-                <div className="ph">
-                  <img src={person.imageSrc} alt={person.imageAlt} />
-                </div>
-                <figcaption>
-                  {person.name}
-                  <span>{person.role}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <PartySection
+            heading={bridal.page.sectionHeadings[0]}
+            people={bridal.bridesmaids}
+          />
+          <PartySection
+            heading={bridal.page.sectionHeadings[1]}
+            headingClassName="bridal-heading bridal-heading-later"
+            people={bridal.groomsmen}
+          />
 
           <nav className="outline-section-nav" aria-label="Outline navigation">
             <Link
