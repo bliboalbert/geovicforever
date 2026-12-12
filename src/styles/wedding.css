@@ -900,6 +900,16 @@ object-position:center 22%;
 transform-origin:78% 36%;
 transform:scale(1.8)}
 
+.wedding-page .f-juanita .ph{
+aspect-ratio:4/5;
+border-radius:50%;
+overflow:hidden}
+
+.wedding-page .f-juanita .ph img{
+object-position:center 30%;
+transform-origin:46% 38%;
+transform:scale(2.1)}
+
 .wedding-page .f-frank .ph{
 aspect-ratio:4/5;
 border-radius:50%;
