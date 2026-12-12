@@ -827,6 +827,12 @@ gap:40px;
 margin-bottom:40px;
 display:grid}
 
+.wedding-page .bridesmaid-featured{
+margin-bottom:40px}
+
+.wedding-page .bridesmaid-featured figure{
+grid-column:2}
+
 .wedding-page .bridesmaid-grid figure{
 margin:0}
 
@@ -893,6 +899,16 @@ overflow:hidden}
 object-position:center 22%;
 transform-origin:78% 36%;
 transform:scale(1.8)}
+
+.wedding-page .f-juanita .ph{
+aspect-ratio:4/5;
+border-radius:50%;
+overflow:hidden}
+
+.wedding-page .f-juanita .ph img{
+object-position:center 30%;
+transform-origin:46% 38%;
+transform:scale(2.1)}
 
 .wedding-page .f-frank .ph{
 aspect-ratio:4/5;
@@ -1438,6 +1454,8 @@ min-height:480px}
 grid-template-columns:repeat(3,minmax(0,1fr));
 gap:12px;
 margin-bottom:32px}
+.wedding-page .bridesmaid-featured{
+margin-bottom:12px}
 .wedding-page .bridesmaid-grid figcaption{
 margin-top:12px;
 font-size:17px}
