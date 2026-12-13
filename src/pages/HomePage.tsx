@@ -7,10 +7,7 @@ import OutlineSectionNav from '../components/OutlineSectionNav'
 import {
   ArrowUpRight,
   CalendarPlus,
-  Coffee,
-  Compass,
   MapPin,
-  Utensils,
 } from '../components/Icons'
 import { useEffect, useState, type MouseEvent } from 'react'
 import {
@@ -32,12 +29,6 @@ function boldHamburg(text: string) {
       {text.slice(i + marker.length)}
     </>
   )
-}
-
-function PlaceIcon({ category }: { category: string }) {
-  if (category === 'Coffee') return <Coffee />
-  if (category === 'Dining') return <Utensils />
-  return <Compass />
 }
 
 export default function HomePage() {
@@ -427,44 +418,6 @@ export default function HomePage() {
             {site.stay.outroParagraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
-
-            <div className="neighborhood">
-              <h3>{site.stay.neighborhood.heading}</h3>
-              <ul className="guest-places">
-                {site.stay.neighborhood.places.map((place) => (
-                  <li key={place.name}>
-                    <div className="guest-place-title">
-                      <PlaceIcon category={place.category} />
-                      <span>{place.category}</span>
-                    </div>
-                    <h4>{place.name}</h4>
-                    <p>{place.description}</p>
-                    <p className="guest-place-address">{place.address}</p>
-                    <div className="guest-place-links">
-                      <a
-                        href={place.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="guest-text-link"
-                      >
-                        Visit website <ArrowUpRight size={14} />
-                      </a>
-                      {place.mapLinks.map((map) => (
-                        <a
-                          key={map.label}
-                          href={map.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="guest-text-link"
-                        >
-                          {map.label}
-                        </a>
-                      ))}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
             <OutlineSectionNav
               section="stay"
               onOpen={openFromOutline}

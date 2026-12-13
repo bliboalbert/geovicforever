@@ -356,69 +356,7 @@
     "outroParagraphs": [
       "We encourage our out-of-town guests to make their accommodations early as the date approaches.",
       "We can't wait to celebrate with you!"
-    ],
-    "neighborhood": {
-      "heading": "Around the Neighborhood",
-      "places": [
-        {
-          "category": "Coffee",
-          "name": "Old School Coffee · Hamburg",
-          "description": "A local coffee stop in Hamburg for a relaxed start to the day.",
-          "address": "2304 Sir Barton Way, Lexington, KY 40509",
-          "website": "https://www.oldschoolcoffeelex.com/",
-          "mapLinks": [
-            {
-              "label": "Google Maps",
-              "href": "https://www.google.com/maps/search/?api=1&query=Old+School+Coffee+%C2%B7+Hamburg%2C+2304+Sir+Barton+Way%2C+Lexington%2C+KY+40509",
-              "hrefDecoded": "https://www.google.com/maps/search/?api=1&query=Old+School+Coffee+·+Hamburg,+2304+Sir+Barton+Way,+Lexington,+KY+40509"
-            },
-            {
-              "label": "Apple Maps",
-              "href": "https://maps.apple.com/?q=Old+School+Coffee+%C2%B7+Hamburg%2C+2304+Sir+Barton+Way%2C+Lexington%2C+KY+40509",
-              "hrefDecoded": "https://maps.apple.com/?q=Old+School+Coffee+·+Hamburg,+2304+Sir+Barton+Way,+Lexington,+KY+40509"
-            }
-          ]
-        },
-        {
-          "category": "Dining",
-          "name": "Malone’s · Hamburg",
-          "description": "A Lexington steakhouse for dinner with family and friends.",
-          "address": "1920 Pleasant Ridge Drive, Lexington, KY 40509",
-          "website": "https://bluegrasshospitality.com/malones/",
-          "mapLinks": [
-            {
-              "label": "Google Maps",
-              "href": "https://www.google.com/maps/search/?api=1&query=Malone%E2%80%99s+%C2%B7+Hamburg%2C+1920+Pleasant+Ridge+Drive%2C+Lexington%2C+KY+40509",
-              "hrefDecoded": "https://www.google.com/maps/search/?api=1&query=Malone’s+·+Hamburg,+1920+Pleasant+Ridge+Drive,+Lexington,+KY+40509"
-            },
-            {
-              "label": "Apple Maps",
-              "href": "https://maps.apple.com/?q=Malone%E2%80%99s+%C2%B7+Hamburg%2C+1920+Pleasant+Ridge+Drive%2C+Lexington%2C+KY+40509",
-              "hrefDecoded": "https://maps.apple.com/?q=Malone’s+·+Hamburg,+1920+Pleasant+Ridge+Drive,+Lexington,+KY+40509"
-            }
-          ]
-        },
-        {
-          "category": "Explore",
-          "name": "Jacobson Park",
-          "description": "Enjoy a little fresh air at this east Lexington park with a reservoir and open playfields.",
-          "address": "4001 Athens-Boonesboro Road, Lexington, KY 40509",
-          "website": "https://www.lexingtonky.gov/playing/parks-natural-areas/jacobson-park",
-          "mapLinks": [
-            {
-              "label": "Google Maps",
-              "href": "https://www.google.com/maps/search/?api=1&query=Jacobson+Park%2C+4001+Athens-Boonesboro+Road%2C+Lexington%2C+KY+40509",
-              "hrefDecoded": "https://www.google.com/maps/search/?api=1&query=Jacobson+Park,+4001+Athens-Boonesboro+Road,+Lexington,+KY+40509"
-            },
-            {
-              "label": "Apple Maps",
-              "href": "https://maps.apple.com/?q=Jacobson+Park%2C+4001+Athens-Boonesboro+Road%2C+Lexington%2C+KY+40509",
-              "hrefDecoded": "https://maps.apple.com/?q=Jacobson+Park,+4001+Athens-Boonesboro+Road,+Lexington,+KY+40509"
-            }
-          ]
-        }
-      ]
-    }
+    ]
   },
   "rsvp": {
     "kicker": "Kindly Respond",
