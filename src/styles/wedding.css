@@ -1068,13 +1068,14 @@ margin:0}
 text-align:center;
 margin-top:32px}
 
-.wedding-page #journey p:not(.band-text),.wedding-page #details p,.wedding-page #stay p{
+/* Story copy lives in section.story; #journey is on the photo figure for scroll. */
+.wedding-page .story p,.wedding-page #details p,.wedding-page #stay p{
 text-align:justify;
 text-justify:inter-word;
 -webkit-hyphens:auto;
 hyphens:auto}
 
-.wedding-page #journey .story-chapter{
+.wedding-page .story .story-chapter{
 border-top:1px solid var(--border);
 letter-spacing:0;
 grid-template-columns:48px minmax(0,1fr);
@@ -1084,14 +1085,14 @@ margin:48px 0 24px;
 padding-top:24px;
 display:grid}
 
-.wedding-page #journey .chapter-number{
+.wedding-page .story .chapter-number{
 font-family:var(--wedding-display);
 color:var(--accent);
 font-size:24px;
 font-style:italic;
 line-height:1.2}
 
-.wedding-page #journey .story-opening:first-letter{
+.wedding-page .story .story-opening:first-letter{
 float:left;
 font-family:var(--wedding-display);
 color:var(--accent);
@@ -1510,15 +1511,15 @@ padding:48px 7%}
 
 
 @media (width<=600px){
-.wedding-page #journey .story-chapter{
+.wedding-page .story .story-chapter{
 grid-template-columns:32px minmax(0,1fr);
 gap:12px;
 margin-top:36px;
 padding-top:20px;
 font-size:27px}
-.wedding-page #journey .chapter-number{
+.wedding-page .story .chapter-number{
 font-size:22px}
-.wedding-page #journey .story-opening:first-letter{
+.wedding-page .story .story-opening:first-letter{
 font-size:62px}
 }
 
