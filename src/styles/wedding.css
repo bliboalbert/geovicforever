@@ -1188,52 +1188,6 @@ border:1px solid var(--border);
 border-radius:50% 50% 0 0;
 height:110px}
 
-.wedding-page #stay .guest-neighborhood{
-border-top:1px solid var(--border);
-margin-top:56px;
-padding-top:8px}
-
-.wedding-page #stay .guest-places{
-margin:28px 0 0;
-padding:0;
-list-style:none}
-
-.wedding-page #stay .guest-places>li{
-border-top:1px solid var(--border);
-padding:28px 0}
-
-.wedding-page #stay .guest-place-title{
-color:var(--accent);
-align-items:center;
-gap:10px;
-font-size:12px;
-display:flex}
-
-.wedding-page #stay .guest-places h4{
-font-family:var(--wedding-display);
-margin:12px 0;
-font-size:28px;
-font-weight:400;
-line-height:1.2}
-
-.wedding-page #stay .guest-places p{
-margin-bottom:10px;
-font-size:14px}
-
-.wedding-page #stay .guest-places .guest-address{
-color:var(--muted-foreground);
-text-align:left;
-font-size:12px}
-
-.wedding-page .guest-place-links{
-flex-wrap:wrap;
-align-items:center;
-gap:4px 22px;
-display:flex}
-
-.wedding-page .guest-place-links .guest-map-links{
-margin-top:0}
-
 .wedding-page #rsvp .rsvp-kicker{
 color:var(--accent);
 margin:0 0 12px;
