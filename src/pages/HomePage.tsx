@@ -579,7 +579,9 @@ function Chapter({ chapter }: { chapter: Chapter }) {
           ))}
         </div>
       ))}
-      {chapter.sharedClosing && <p>{chapter.sharedClosing}</p>}
+      {chapter.sharedClosing && (
+        <p className="story-shared">{chapter.sharedClosing}</p>
+      )}
     </>
   )
 }

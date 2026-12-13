@@ -474,6 +474,10 @@ border-left:1px solid var(--border);
 margin:28px 0;
 padding-left:22px}
 
+/* Match voice body inset (1px border + 22px padding) after indented chapters. */
+.wedding-page .story .story-shared{
+padding-left:23px}
+
 .wedding-page .voice .who{
 margin-top:0;
 font-size:26px;
