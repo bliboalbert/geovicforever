@@ -227,18 +227,18 @@
       "links": [
         {
           "label": "Google Calendar",
-          "href": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=George+%26+Victoria%E2%80%99s+Wedding&dates=20270619T180000Z%2F20270620T000000Z&ctz=America%2FNew_York&details=Saturday%2C+June+19%2C+2027.+All+times+Eastern.+Ceremony%3A+2%3A00%E2%80%933%3A30+PM+at+2009+Family+Circle%2C+Lexington%2C+Kentucky+40505.+Travel+to+Georgetown%3A+3%3A30%E2%80%934%3A15+PM.+Cocktail+hour%3A+4%3A15%E2%80%935%3A00+PM+in+Georgetown%2C+Kentucky.+Reception%3A+5%3A00%E2%80%938%3A00+PM+in+Georgetown%2C+Kentucky.&location=2009+Family+Circle%2C+Lexington%2C+Kentucky+40505",
-          "hrefDecoded": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=George+&+Victoria’s+Wedding&dates=20270619T180000Z/20270620T000000Z&ctz=America/New_York&details=Saturday,+June+19,+2027.+All+times+Eastern.+Ceremony:+2:00–3:30+PM+at+2009+Family+Circle,+Lexington,+Kentucky+40505.+Travel+to+Georgetown:+3:30–4:15+PM.+Cocktail+hour:+4:15–5:00+PM+in+Georgetown,+Kentucky.+Reception:+5:00–8:00+PM+in+Georgetown,+Kentucky.&location=2009+Family+Circle,+Lexington,+Kentucky+40505"
+          "href": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=George+%26+Victoria%E2%80%99s+Wedding&dates=20270619T180000Z%2F20270620T000000Z&ctz=America%2FNew_York&details=Saturday%2C+June+19%2C+2027.+All+times+Eastern.+Ceremony%3A+2%3A00%E2%80%933%3A30+PM+at+2009+Family+Circle%2C+Lexington%2C+Kentucky+40505.+Travel+to+Georgetown%3A+3%3A30%E2%80%934%3A15+PM.+Cocktail+hour%3A+4%3A15%E2%80%935%3A00+PM+at+101+Kaden+Ln%2C+Georgetown%2C+Kentucky+40324.+Reception%3A+5%3A00%E2%80%938%3A00+PM+at+101+Kaden+Ln%2C+Georgetown%2C+Kentucky+40324.&location=2009+Family+Circle%2C+Lexington%2C+Kentucky+40505",
+          "hrefDecoded": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=George+&+Victoria’s+Wedding&dates=20270619T180000Z/20270620T000000Z&ctz=America/New_York&details=Saturday,+June+19,+2027.+All+times+Eastern.+Ceremony:+2:00–3:30+PM+at+2009+Family+Circle,+Lexington,+Kentucky+40505.+Travel+to+Georgetown:+3:30–4:15+PM.+Cocktail+hour:+4:15–5:00+PM+at+101+Kaden+Ln,+Georgetown,+Kentucky+40324.+Reception:+5:00–8:00+PM+at+101+Kaden+Ln,+Georgetown,+Kentucky+40324.&location=2009+Family+Circle,+Lexington,+Kentucky+40505"
         },
         {
           "label": "Apple Calendar",
-          "href": "data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-%2F%2FGEOVIC%2F%2FWedding%2F%2FEN%0D%0ACALSCALE%3AGREGORIAN%0D%0AMETHOD%3APUBLISH%0D%0ABEGIN%3AVEVENT%0D%0AUID%3Ageovic-wedding-20270619%40geovic-forever-celebration.lovable.app%0D%0ADTSTAMP%3A20261210T000000Z%0D%0ADTSTART%3A20270619T180000Z%0D%0ADTEND%3A20270620T000000Z%0D%0ASUMMARY%3AGeorge%20%26%20Victoria%E2%80%99s%20Wedding%0D%0ALOCATION%3A2009%20Family%20Circle%5C%2C%20Lexington%5C%2C%20Kentucky%2040505%0D%0ADESCRIPTION%3ASaturday%5C%2C%20June%2019%5C%2C%202027.%20All%20times%20Eastern.%20Ceremony%3A%202%3A00%E2%80%93%0D%0A%203%3A30%20PM%20at%202009%20Family%20Circle%5C%2C%20Lexington%5C%2C%20Kentucky%2040505.%20Travel%20to%20Geor%0D%0A%20getown%3A%203%3A30%E2%80%934%3A15%20PM.%20Cocktail%20hour%3A%204%3A15%E2%80%935%3A00%20PM%20in%20Georgetown%5C%2C%20Kent%0D%0A%20ucky.%20Reception%3A%205%3A00%E2%80%938%3A00%20PM%20in%20Georgetown%5C%2C%20Kentucky.%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A",
-          "hrefDecoded": "data:text/calendar;charset=utf-8,BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//GEOVIC//Wedding//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:geovic-wedding-20270619@geovic-forever-celebration.lovable.app\r\nDTSTAMP:20261210T000000Z\r\nDTSTART:20270619T180000Z\r\nDTEND:20270620T000000Z\r\nSUMMARY:George & Victoria’s Wedding\r\nLOCATION:2009 Family Circle\\, Lexington\\, Kentucky 40505\r\nDESCRIPTION:Saturday\\, June 19\\, 2027. All times Eastern. Ceremony: 2:00–\r\n 3:30 PM at 2009 Family Circle\\, Lexington\\, Kentucky 40505. Travel to Geor\r\n getown: 3:30–4:15 PM. Cocktail hour: 4:15–5:00 PM in Georgetown\\, Kent\r\n ucky. Reception: 5:00–8:00 PM in Georgetown\\, Kentucky.\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+          "href": "data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-%2F%2FGEOVIC%2F%2FWedding%2F%2FEN%0D%0ACALSCALE%3AGREGORIAN%0D%0AMETHOD%3APUBLISH%0D%0ABEGIN%3AVEVENT%0D%0AUID%3Ageovic-wedding-20270619%40geovic-forever-celebration.lovable.app%0D%0ADTSTAMP%3A20261210T000000Z%0D%0ADTSTART%3A20270619T180000Z%0D%0ADTEND%3A20270620T000000Z%0D%0ASUMMARY%3AGeorge%20%26%20Victoria%E2%80%99s%20Wedding%0D%0ALOCATION%3A2009%20Family%20Circle%5C%2C%20Lexington%5C%2C%20Kentucky%2040505%0D%0ADESCRIPTION%3ASaturday%5C%2C%20June%2019%5C%2C%202027.%20All%20times%20Eastern.%20Ceremony%3A%202%3A00%E2%80%93%0D%0A%203%3A30%20PM%20at%202009%20Family%20Circle%5C%2C%20Lexington%5C%2C%20Kentucky%2040505.%20Travel%20to%20Geor%0D%0A%20getown%3A%203%3A30%E2%80%934%3A15%20PM.%20Cocktail%20hour%3A%204%3A15%E2%80%935%3A00%20PM%20at%20101%20Kaden%20Ln%5C%2C%20George%0D%0A%20town%5C%2C%20Kentucky%2040324.%20Reception%3A%205%3A00%E2%80%938%3A00%20PM%20at%20101%20Kaden%20Ln%5C%2C%20George%0D%0A%20town%5C%2C%20Kentucky%2040324.%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A",
+          "hrefDecoded": "data:text/calendar;charset=utf-8,BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//GEOVIC//Wedding//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:geovic-wedding-20270619@geovic-forever-celebration.lovable.app\r\nDTSTAMP:20261210T000000Z\r\nDTSTART:20270619T180000Z\r\nDTEND:20270620T000000Z\r\nSUMMARY:George & Victoria’s Wedding\r\nLOCATION:2009 Family Circle\\, Lexington\\, Kentucky 40505\r\nDESCRIPTION:Saturday\\, June 19\\, 2027. All times Eastern. Ceremony: 2:00–\r\n 3:30 PM at 2009 Family Circle\\, Lexington\\, Kentucky 40505. Travel to Geor\r\n getown: 3:30–4:15 PM. Cocktail hour: 4:15–5:00 PM at 101 Kaden Ln\\, George\r\n town\\, Kentucky 40324. Reception: 5:00–8:00 PM at 101 Kaden Ln\\, George\r\n town\\, Kentucky 40324.\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
         },
         {
           "label": "Outlook",
-          "href": "https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=George+%26+Victoria%E2%80%99s+Wedding&startdt=2027-06-19T18%3A00%3A00Z&enddt=2027-06-20T00%3A00%3A00Z&body=Saturday%2C+June+19%2C+2027.+All+times+Eastern.+Ceremony%3A+2%3A00%E2%80%933%3A30+PM+at+2009+Family+Circle%2C+Lexington%2C+Kentucky+40505.+Travel+to+Georgetown%3A+3%3A30%E2%80%934%3A15+PM.+Cocktail+hour%3A+4%3A15%E2%80%935%3A00+PM+in+Georgetown%2C+Kentucky.+Reception%3A+5%3A00%E2%80%938%3A00+PM+in+Georgetown%2C+Kentucky.&location=2009+Family+Circle%2C+Lexington%2C+Kentucky+40505",
-          "hrefDecoded": "https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=George+&+Victoria’s+Wedding&startdt=2027-06-19T18:00:00Z&enddt=2027-06-20T00:00:00Z&body=Saturday,+June+19,+2027.+All+times+Eastern.+Ceremony:+2:00–3:30+PM+at+2009+Family+Circle,+Lexington,+Kentucky+40505.+Travel+to+Georgetown:+3:30–4:15+PM.+Cocktail+hour:+4:15–5:00+PM+in+Georgetown,+Kentucky.+Reception:+5:00–8:00+PM+in+Georgetown,+Kentucky.&location=2009+Family+Circle,+Lexington,+Kentucky+40505"
+          "href": "https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=George+%26+Victoria%E2%80%99s+Wedding&startdt=2027-06-19T18%3A00%3A00Z&enddt=2027-06-20T00%3A00%3A00Z&body=Saturday%2C+June+19%2C+2027.+All+times+Eastern.+Ceremony%3A+2%3A00%E2%80%933%3A30+PM+at+2009+Family+Circle%2C+Lexington%2C+Kentucky+40505.+Travel+to+Georgetown%3A+3%3A30%E2%80%934%3A15+PM.+Cocktail+hour%3A+4%3A15%E2%80%935%3A00+PM+at+101+Kaden+Ln%2C+Georgetown%2C+Kentucky+40324.+Reception%3A+5%3A00%E2%80%938%3A00+PM+at+101+Kaden+Ln%2C+Georgetown%2C+Kentucky+40324.&location=2009+Family+Circle%2C+Lexington%2C+Kentucky+40505",
+          "hrefDecoded": "https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=George+&+Victoria’s+Wedding&startdt=2027-06-19T18:00:00Z&enddt=2027-06-20T00:00:00Z&body=Saturday,+June+19,+2027.+All+times+Eastern.+Ceremony:+2:00–3:30+PM+at+2009+Family+Circle,+Lexington,+Kentucky+40505.+Travel+to+Georgetown:+3:30–4:15+PM.+Cocktail+hour:+4:15–5:00+PM+at+101+Kaden+Ln,+Georgetown,+Kentucky+40324.+Reception:+5:00–8:00+PM+at+101+Kaden+Ln,+Georgetown,+Kentucky+40324.&location=2009+Family+Circle,+Lexington,+Kentucky+40505"
         }
       ]
     },
@@ -275,17 +275,41 @@
         "title": "Cocktail hour",
         "time": "4:15–5:00 PM",
         "locationLines": [
-          "Georgetown, Kentucky"
+          "101 Kaden Ln",
+          "Georgetown, Kentucky 40324"
         ],
-        "mapLinks": []
+        "mapLinks": [
+          {
+            "label": "Google Maps",
+            "href": "https://www.google.com/maps/search/?api=1&query=101+Kaden+Ln%2C+Georgetown%2C+Kentucky+40324",
+            "hrefDecoded": "https://www.google.com/maps/search/?api=1&query=101+Kaden+Ln,+Georgetown,+Kentucky+40324"
+          },
+          {
+            "label": "Apple Maps",
+            "href": "https://maps.apple.com/?q=101+Kaden+Ln%2C+Georgetown%2C+Kentucky+40324",
+            "hrefDecoded": "https://maps.apple.com/?q=101+Kaden+Ln,+Georgetown,+Kentucky+40324"
+          }
+        ]
       },
       {
         "title": "Reception",
         "time": "5:00–8:00 PM",
         "locationLines": [
-          "Georgetown, Kentucky"
+          "101 Kaden Ln",
+          "Georgetown, Kentucky 40324"
         ],
-        "mapLinks": []
+        "mapLinks": [
+          {
+            "label": "Google Maps",
+            "href": "https://www.google.com/maps/search/?api=1&query=101+Kaden+Ln%2C+Georgetown%2C+Kentucky+40324",
+            "hrefDecoded": "https://www.google.com/maps/search/?api=1&query=101+Kaden+Ln,+Georgetown,+Kentucky+40324"
+          },
+          {
+            "label": "Apple Maps",
+            "href": "https://maps.apple.com/?q=101+Kaden+Ln%2C+Georgetown%2C+Kentucky+40324",
+            "hrefDecoded": "https://maps.apple.com/?q=101+Kaden+Ln,+Georgetown,+Kentucky+40324"
+          }
+        ]
       }
     ],
     "dressCodeHeading": "Dress Code: Formal",
