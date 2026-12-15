@@ -184,8 +184,12 @@ position:static}
 .wedding-page .hero .names{
 margin:0;
 position:absolute;
-inset:auto 7% 14px;
-transform:none}
+inset:auto auto 14px;
+left:50%;
+width:min(100% - 1.5rem, 42rem);
+padding:0 .75rem;
+box-sizing:border-box;
+transform:translateX(-50%)}
 
 .wedding-page .captioned-photo{
 margin:0;
@@ -225,26 +229,40 @@ margin:0 0 18px;
 font-size:10px;
 font-weight:500}
 
+/* One-line “George & Victoria” + hashtag — matches cover name treatment */
 .wedding-page .names{
 flex-direction:column;
 align-items:center;
 margin:0 0 26px;
-font-size:88px;
-line-height:.95;
+font-size:clamp(28px, 6.5vw, 56px);
+line-height:1.05;
 display:flex}
 
-.wedding-page .names .nm-a{
-transform:translate(-8%)}
-
-.wedding-page .names .nm-b{
-transform:translate(9%)}
+.wedding-page .names .name-line{
+font-family:var(--wedding-display);
+font-style:normal;
+font-weight:400;
+letter-spacing:-.01em;
+line-height:1.1;
+white-space:nowrap}
 
 .wedding-page .names .amp{
-margin:10px 0;
-font-size:.55em;
+font-family:var(--wedding-display);
 font-style:italic;
-line-height:1;
-display:block}
+font-weight:400;
+letter-spacing:0;
+padding:0 .28em}
+
+.wedding-page .names .hero-hashtag{
+margin:16px 0 0;
+font-family:var(--wedding-body);
+font-style:normal;
+font-weight:500;
+font-size:11px;
+letter-spacing:.18em;
+text-transform:none;
+line-height:1.3;
+color:color-mix(in oklab, var(--wedding-photo-text) 88%, white)}
 
 .wedding-page .when{
 letter-spacing:.07em;
@@ -1320,8 +1338,6 @@ padding:0 5%}
 gap:18px}
 .wedding-page .hero{
 padding:36px 6%}
-.wedding-page .names{
-font-size:66px}
 .wedding-page .screen{
 padding:72px 6%}
 .wedding-page .story,.wedding-page .panel{
@@ -1364,8 +1380,7 @@ object-position:center 25%}
 margin-bottom:16px;
 font-size:9px}
 .wedding-page .names{
-margin-bottom:0;
-font-size:58px}
+margin-bottom:0}
 .wedding-page .hero .names{
 bottom:8px}
 .wedding-page .count{
