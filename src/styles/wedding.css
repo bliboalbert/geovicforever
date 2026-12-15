@@ -1079,6 +1079,13 @@ text-justify:inter-word;
 -webkit-hyphens:auto;
 hyphens:auto}
 
+/* Closing scripture: keep centered (story p justify would otherwise win). */
+.wedding-page .story .verse p,.wedding-page .story .verse cite{
+text-align:center;
+text-justify:auto;
+-webkit-hyphens:manual;
+hyphens:manual}
+
 .wedding-page .story .story-chapter{
 border-top:1px solid var(--border);
 letter-spacing:0;
