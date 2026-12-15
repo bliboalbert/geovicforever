@@ -923,7 +923,7 @@ overflow:hidden}
 transform-origin:52% 49%;
 transform:scale(5.6)}
 
-.wedding-page p:not(.band-text):not(.caption-script):not(.lead):not(.verse):not(.greet),.wedding-page li,.wedding-page label{
+.wedding-page p:not(.band-text):not(.caption-script):not(.lead):not(.verse):not(.greet):not(.cover-script):not(.cover-serif):not(.cover-name):not(.cover-amp):not(.cover-the):not(.cover-follow):not(.cover-line-the):not(.cover-line-forever):not(.cover-line-beginning-row):not(.cover-save-word):not(.cover-date),.wedding-page li,.wedding-page label{
 font-family:var(--wedding-body)}
 
 .wedding-page section.panel{

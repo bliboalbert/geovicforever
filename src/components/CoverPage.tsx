@@ -203,9 +203,9 @@ export default function CoverPage({ onEnter }: Props) {
 
             {scene === 'couple' && (
               <div className="cover-copy cover-names">
-                <p className="cover-script cover-name">George</p>
+                <p className="cover-name">George</p>
                 <p className="cover-amp">&amp;</p>
-                <p className="cover-script cover-name">Victoria</p>
+                <p className="cover-name">Victoria</p>
               </div>
             )}
 
