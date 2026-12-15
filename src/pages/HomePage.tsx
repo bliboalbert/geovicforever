@@ -142,9 +142,10 @@ export default function HomePage() {
         <div className="veil" aria-hidden="true" />
         <div className="inner">
           <h1 className="names">
-            <span className="nm nm-a">George</span>
-            <span className="amp">&amp;</span>
-            <span className="nm nm-b">Victoria</span>
+            <span className="name-line">
+              George <span className="amp">&amp;</span> Victoria
+            </span>
+            <span className="hero-hashtag">#GeoVicForever</span>
           </h1>
         </div>
       </section>
