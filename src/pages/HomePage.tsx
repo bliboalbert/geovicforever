@@ -173,10 +173,19 @@ export default function HomePage() {
       <section className="screen center welcome-note">
         <div className="inner">
           <p className="lead">{site.welcome.lead}</p>
-          <p className="copy" style={{ marginBottom: 16 }}>
-            {site.welcome.paragraphs[0]}
-          </p>
-          <p className="copy">{site.welcome.paragraphs[1]}</p>
+          {site.welcome.paragraphs.map((paragraph, index) => (
+            <p
+              key={index}
+              className="copy"
+              style={
+                index < site.welcome.paragraphs.length - 1
+                  ? { marginBottom: 16 }
+                  : undefined
+              }
+            >
+              {paragraph}
+            </p>
+          ))}
         </div>
       </section>
 
