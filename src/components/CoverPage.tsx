@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import site from '../data/site.json'
 
 type Scene = 'envelope' | 'opening' | 'intro' | 'couple' | 'details'
@@ -12,9 +12,6 @@ const COUPLE_MS = 9000
 const SEAL_FADE_MS = 280
 const OPENING_MS = 1100
 const ENTER_FADE_MS = 700
-
-const PETAL_COUNT = 18
-const PETAL_COUNT_MOBILE = 10
 
 function FiligreeCorner() {
   return (
@@ -50,38 +47,12 @@ function FiligreeCorner() {
   )
 }
 
-function usePetalCount() {
-  const [count, setCount] = useState(PETAL_COUNT)
-
-  useEffect(() => {
-    const narrow = window.matchMedia('(max-width: 600px)')
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const sync = () => {
-      if (reduce.matches) {
-        setCount(0)
-        return
-      }
-      setCount(narrow.matches ? PETAL_COUNT_MOBILE : PETAL_COUNT)
-    }
-    sync()
-    narrow.addEventListener('change', sync)
-    reduce.addEventListener('change', sync)
-    return () => {
-      narrow.removeEventListener('change', sync)
-      reduce.removeEventListener('change', sync)
-    }
-  }, [])
-
-  return count
-}
-
 export default function CoverPage({ onEnter }: Props) {
   const [scene, setScene] = useState<Scene>('envelope')
   const [sealGone, setSealGone] = useState(false)
   const [flapOpen, setFlapOpen] = useState(false)
   const [enterVisible, setEnterVisible] = useState(false)
   const openingLock = useRef(false)
-  const petalCount = usePetalCount()
 
   useEffect(() => {
     if (scene === 'intro') {
@@ -141,9 +112,6 @@ export default function CoverPage({ onEnter }: Props) {
     openEnvelope()
   }
 
-  const showPetals =
-    petalCount > 0 &&
-    (scene === 'intro' || scene === 'couple' || scene === 'details')
   const creamScene = scene === 'intro' || scene === 'details'
   const coupleScene = scene === 'couple'
 
@@ -288,32 +256,6 @@ export default function CoverPage({ onEnter }: Props) {
               </div>
             )}
           </>
-        )}
-
-        {showPetals && (
-          <div className="cover-petals" aria-hidden="true">
-            {Array.from({ length: petalCount }, (_, i) => {
-              const size = 12 + (i % 4) * 4
-              return (
-                <span
-                  key={i}
-                  className={`cover-petal cover-petal-${(i % 3) + 1} cover-petal-drift-${i % 5}`}
-                  style={
-                    {
-                      // Real CSS longhands — iOS Safari drops `animation` shorthand
-                      // when duration/delay come from custom properties, leaving
-                      // duration 0s so petals never leave top:-8% (clipped).
-                      left: `${4 + ((i * 37) % 92)}%`,
-                      width: `${size}px`,
-                      height: `${Math.round(size * 1.35)}px`,
-                      animationDuration: `${7 + (i % 5)}s`,
-                      animationDelay: `${(i * 0.45) % 6}s`,
-                    } as CSSProperties
-                  }
-                />
-              )
-            })}
-          </div>
         )}
       </div>
     </div>
