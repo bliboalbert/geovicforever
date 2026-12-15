@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import site from '../data/site.json'
 
 type Scene = 'envelope' | 'opening' | 'intro' | 'couple' | 'details'
@@ -14,6 +14,7 @@ const OPENING_MS = 1100
 const ENTER_FADE_MS = 700
 
 const PETAL_COUNT = 18
+const PETAL_COUNT_MOBILE = 10
 
 function FiligreeCorner() {
   return (
@@ -49,11 +50,38 @@ function FiligreeCorner() {
   )
 }
 
+function usePetalCount() {
+  const [count, setCount] = useState(PETAL_COUNT)
+
+  useEffect(() => {
+    const narrow = window.matchMedia('(max-width: 600px)')
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => {
+      if (reduce.matches) {
+        setCount(0)
+        return
+      }
+      setCount(narrow.matches ? PETAL_COUNT_MOBILE : PETAL_COUNT)
+    }
+    sync()
+    narrow.addEventListener('change', sync)
+    reduce.addEventListener('change', sync)
+    return () => {
+      narrow.removeEventListener('change', sync)
+      reduce.removeEventListener('change', sync)
+    }
+  }, [])
+
+  return count
+}
+
 export default function CoverPage({ onEnter }: Props) {
   const [scene, setScene] = useState<Scene>('envelope')
   const [sealGone, setSealGone] = useState(false)
   const [flapOpen, setFlapOpen] = useState(false)
   const [enterVisible, setEnterVisible] = useState(false)
+  const openingLock = useRef(false)
+  const petalCount = usePetalCount()
 
   useEffect(() => {
     if (scene === 'intro') {
@@ -77,15 +105,28 @@ export default function CoverPage({ onEnter }: Props) {
   }, [scene])
 
   useEffect(() => {
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const html = document.documentElement
+    const body = document.body
+    const prev = {
+      htmlOverflow: html.style.overflow,
+      bodyOverflow: body.style.overflow,
+      bodyOverscroll: body.style.overscrollBehavior,
+    }
+    // Lock scroll without position:fixed on body — that pattern often blanks
+    // position:fixed overlays on iOS Safari / Brave (WebKit).
+    html.style.overflow = 'hidden'
+    body.style.overflow = 'hidden'
+    body.style.overscrollBehavior = 'none'
     return () => {
-      document.body.style.overflow = prev
+      html.style.overflow = prev.htmlOverflow
+      body.style.overflow = prev.bodyOverflow
+      body.style.overscrollBehavior = prev.bodyOverscroll
     }
   }, [])
 
   function openEnvelope() {
-    if (scene !== 'envelope') return
+    if (scene !== 'envelope' || openingLock.current) return
+    openingLock.current = true
     setSealGone(true)
     window.setTimeout(() => {
       setFlapOpen(true)
@@ -93,8 +134,16 @@ export default function CoverPage({ onEnter }: Props) {
     }, SEAL_FADE_MS)
   }
 
+  function onSealPointerUp(event: PointerEvent<HTMLButtonElement>) {
+    // Prefer pointerup so iOS WebKit touch reliably opens (click alone can
+    // miss after compositor / transform quirks on the seal).
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    openEnvelope()
+  }
+
   const showPetals =
-    scene === 'intro' || scene === 'couple' || scene === 'details'
+    petalCount > 0 &&
+    (scene === 'intro' || scene === 'couple' || scene === 'details')
   const creamScene = scene === 'intro' || scene === 'details'
   const coupleScene = scene === 'couple'
 
@@ -125,7 +174,10 @@ export default function CoverPage({ onEnter }: Props) {
               ]
                 .filter(Boolean)
                 .join(' ')}
-            />
+            >
+              {/* clip-path on child — same-element clip-path + rotateX fails on iOS WebKit */}
+              <div className="cover-envelope-flap-face" />
+            </div>
             <div className="cover-envelope-front" />
             <button
               type="button"
@@ -133,6 +185,7 @@ export default function CoverPage({ onEnter }: Props) {
                 .filter(Boolean)
                 .join(' ')}
               onClick={openEnvelope}
+              onPointerUp={onSealPointerUp}
               aria-label="Open invitation"
               disabled={scene !== 'envelope'}
             >
@@ -182,6 +235,7 @@ export default function CoverPage({ onEnter }: Props) {
                   src={site.hero.imageSrc}
                   alt=""
                   className="cover-couple-img"
+                  decoding="async"
                 />
                 <div className="cover-couple-veil" />
               </div>
@@ -238,21 +292,26 @@ export default function CoverPage({ onEnter }: Props) {
 
         {showPetals && (
           <div className="cover-petals" aria-hidden="true">
-            {Array.from({ length: PETAL_COUNT }, (_, i) => (
-              <span
-                key={i}
-                className={`cover-petal cover-petal-${(i % 3) + 1}`}
-                style={
-                  {
-                    '--petal-left': `${4 + ((i * 37) % 92)}%`,
-                    '--petal-delay': `${(i * 0.45) % 6}s`,
-                    '--petal-duration': `${7 + (i % 5)}s`,
-                    '--petal-size': `${12 + (i % 4) * 4}px`,
-                    '--petal-drift': `${((i % 5) - 2) * 18}px`,
-                  } as CSSProperties
-                }
-              />
-            ))}
+            {Array.from({ length: petalCount }, (_, i) => {
+              const drift = ((i % 5) - 2) * 18
+              return (
+                <span
+                  key={i}
+                  className={`cover-petal cover-petal-${(i % 3) + 1} cover-petal-drift-${i % 5}`}
+                  style={
+                    {
+                      '--petal-left': `${4 + ((i * 37) % 92)}%`,
+                      '--petal-delay': `${(i * 0.45) % 6}s`,
+                      '--petal-duration': `${7 + (i % 5)}s`,
+                      '--petal-size': `${12 + (i % 4) * 4}px`,
+                      // Keep for browsers that interpolate custom props in keyframes;
+                      // drift-* classes below avoid relying on that (Safari quirk).
+                      '--petal-drift': `${drift}px`,
+                    } as CSSProperties
+                  }
+                />
+              )
+            })}
           </div>
         )}
       </div>

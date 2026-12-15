@@ -16,8 +16,19 @@
 
 .wedding-page .cover-page,
 .cover-page{
+  /* Fixed overlay — avoid isolation/transform on this node (they flatten
+     descendant 3D flap rotateX on iOS Safari / Brave WebKit). */
   position:fixed;
-  inset:0;
+  top:0;
+  right:0;
+  bottom:0;
+  left:0;
+  width:100%;
+  /* Viewport chain: classic vh → dynamic → small → iOS fill-available */
+  height:100%;
+  height:100vh;
+  height:100dvh;
+  height:100svh;
   z-index:1000;
   display:grid;
   place-items:center;
@@ -28,7 +39,18 @@
   text-rendering:optimizelegibility;
   -webkit-font-smoothing:antialiased;
   overflow:hidden;
-  isolation:isolate;
+  touch-action:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+@supports (-webkit-touch-callout:none){
+  .wedding-page .cover-page,
+  .cover-page{
+    /* iOS Safari address-bar safe fill when dvh/svh mis-measure */
+    min-height:-webkit-fill-available;
+  }
 }
 
 .cover-page.cover-cream,
@@ -50,7 +72,6 @@
   position:relative;
   width:100%;
   height:100%;
-  max-height:100svh;
   margin:0 auto;
   display:grid;
   place-items:center;
@@ -62,7 +83,10 @@
   position:relative;
   width:min(78vw, 17.5rem);
   aspect-ratio:5/3.4;
+  -webkit-perspective:900px;
   perspective:900px;
+  -webkit-transform-style:preserve-3d;
+  transform-style:preserve-3d;
   z-index:2;
 }
 
@@ -95,35 +119,65 @@
   );
   border-radius:2px;
   transform-origin:center top;
-  transition:transform .9s cubic-bezier(.2,.8,.2,1);
+  -webkit-transform:scale(1);
+  transform:scale(1);
+  -webkit-transition:-webkit-transform .9s cubic-bezier(.2,.8,.2,1), opacity .9s ease;
+  transition:transform .9s cubic-bezier(.2,.8,.2,1), opacity .9s ease;
   z-index:1;
+  /* Keep liner in its own layer so iOS paints the scale-up */
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
 }
 
 .cover-opening .cover-envelope-liner{
+  -webkit-transform:scale(4.6);
   transform:scale(4.6);
 }
 
+.cover-opening .cover-envelope-back,
+.cover-opening .cover-envelope-front,
+.cover-opening .cover-envelope-flap{
+  opacity:0;
+  -webkit-transition:opacity .55s ease .15s;
+  transition:opacity .55s ease .15s;
+}
+
+/* Flap: 3D transform ONLY on wrapper. clip-path lives on .cover-envelope-flap-face
+   — iOS WebKit often fails to paint when clip-path + rotateX share one element. */
 .cover-envelope-flap{
   position:absolute;
   left:0;
   right:0;
   top:0;
   height:58%;
+  transform-origin:center top;
+  -webkit-transform:rotateX(0deg);
+  transform:rotateX(0deg);
+  -webkit-transform-style:preserve-3d;
+  transform-style:preserve-3d;
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+  -webkit-transition:-webkit-transform .75s cubic-bezier(.4,0,.2,1);
+  transition:transform .75s cubic-bezier(.4,0,.2,1);
+  z-index:3;
+}
+
+.cover-envelope-flap-face{
+  width:100%;
+  height:100%;
   background:linear-gradient(
     180deg,
     var(--cover-purple) 0%,
     var(--cover-purple-deep) 100%
   );
+  -webkit-clip-path:polygon(0 0, 100% 0, 50% 100%);
   clip-path:polygon(0 0, 100% 0, 50% 100%);
-  transform-origin:center top;
-  transform:rotateX(0deg);
-  transition:transform .75s cubic-bezier(.4,.0,.2,1);
-  z-index:3;
   box-shadow:0 2px 8px oklch(20% .05 300 / .2);
 }
 
 .cover-envelope-flap.is-open{
-  transform:rotateX(168deg);
+  -webkit-transform:rotateX(-165deg);
+  transform:rotateX(-165deg);
 }
 
 .cover-envelope-front{
@@ -132,6 +186,7 @@
     color-mix(in oklab, var(--cover-purple) 88%, black) 0%,
     var(--cover-purple-deep) 100%
   );
+  -webkit-clip-path:polygon(0 100%, 0 28%, 50% 68%, 100% 28%, 100% 100%);
   clip-path:polygon(0 100%, 0 28%, 50% 68%, 100% 28%, 100% 100%);
   z-index:2;
 }
@@ -142,13 +197,18 @@
   top:48%;
   width:4.75rem;
   height:4.75rem;
+  /* Expand hit target without changing visuals (iOS fat-finger + transform quirks) */
   margin:0;
   border:0;
   padding:0;
   border-radius:50%;
   cursor:pointer;
   z-index:5;
+  -webkit-transform:translate(-50%, -50%);
   transform:translate(-50%, -50%);
+  touch-action:manipulation;
+  -webkit-appearance:none;
+  appearance:none;
   background:
     radial-gradient(circle at 35% 30%, oklch(92% .04 85), var(--cover-gold-deep) 55%, oklch(58% .09 75) 100%);
   box-shadow:
@@ -156,11 +216,20 @@
     inset 0 1px 0 oklch(98% .02 85 / .55),
     inset 0 -2px 6px oklch(45% .08 75 / .35);
   color:var(--cover-purple-deep);
+  -webkit-transition:opacity .35s ease, -webkit-transform .35s ease;
   transition:opacity .35s ease, transform .35s ease;
+}
+
+.cover-seal::before{
+  content:"";
+  position:absolute;
+  inset:-12px;
+  border-radius:50%;
 }
 
 .cover-seal:hover:not(:disabled),
 .cover-seal:focus-visible{
+  -webkit-transform:translate(-50%, -50%) scale(1.05);
   transform:translate(-50%, -50%) scale(1.05);
   outline:2px solid var(--cover-turquoise);
   outline-offset:4px;
@@ -172,6 +241,7 @@
 
 .cover-seal.is-gone{
   opacity:0;
+  -webkit-transform:translate(-50%, -50%) scale(.85);
   transform:translate(-50%, -50%) scale(.85);
   pointer-events:none;
 }
@@ -267,6 +337,7 @@
   text-align:center;
   padding:2rem 1.5rem;
   width:min(100%, 26rem);
+  -webkit-animation:cover-fade-in .9s ease both;
   animation:cover-fade-in .9s ease both;
 }
 
@@ -384,8 +455,13 @@
   height:100%;
   object-fit:cover;
   object-position:center 28%;
+  -webkit-transform:scale(1);
   transform:scale(1);
+  -webkit-animation:cover-kenburns 9.2s ease-out forwards;
   animation:cover-kenburns 9.2s ease-out forwards;
+  /* Avoid iOS decoding blank while Ken Burns starts */
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
 }
 
 .cover-couple-veil{
@@ -417,9 +493,14 @@
   font-size:clamp(22px, 6.2vw, 44px);
   line-height:1.05;
   color:var(--cover-gold);
+  -webkit-animation:cover-fade-in-x .9s ease both;
   animation:cover-fade-in-x .9s ease both;
 }
 
+@-webkit-keyframes cover-fade-in-x{
+  from{ opacity:0; -webkit-transform:translateX(-50%) translateY(8px); }
+  to{ opacity:1; -webkit-transform:translateX(-50%) translateY(0); }
+}
 @keyframes cover-fade-in-x{
   from{ opacity:0; transform:translateX(-50%) translateY(8px); }
   to{ opacity:1; transform:translateX(-50%) translateY(0); }
@@ -555,13 +636,17 @@
   border-radius:0;
   cursor:pointer;
   opacity:0;
+  -webkit-transform:translateY(10px);
   transform:translateY(10px);
+  -webkit-transition:opacity .7s ease, -webkit-transform .7s ease, background .18s, border-color .18s;
   transition:opacity .7s ease, transform .7s ease, background .18s, border-color .18s;
+  touch-action:manipulation;
 }
 
 .wedding-page .cover-page .cover-enter.is-visible,
 .cover-enter.is-visible{
   opacity:1;
+  -webkit-transform:translateY(0);
   transform:translateY(0);
 }
 
@@ -575,7 +660,8 @@
   outline-offset:5px;
 }
 
-@media (width<=600px){
+/* max-width (not range syntax) — range queries need Safari 16.4+ */
+@media (max-width:600px){
   .wedding-page .cover-page .cover-line-forever,
   .cover-line-forever{
     font-size:36px;
@@ -584,6 +670,10 @@
   .wedding-page .cover-page .cover-save-word,
   .cover-save-word{
     font-size:44px;
+  }
+
+  .cover-envelope{
+    width:min(84vw, 17.5rem);
   }
 }
 
@@ -604,8 +694,9 @@
   height:calc(var(--petal-size, 14px) * 1.35);
   border-radius:60% 40% 60% 40%;
   opacity:.85;
-  animation:cover-petal-fall var(--petal-duration, 8s) linear var(--petal-delay, 0s) infinite;
-  will-change:transform;
+  /* No will-change: many promoted layers blank the compositor on iOS */
+  -webkit-animation:cover-petal-fall-0 var(--petal-duration, 8s) linear var(--petal-delay, 0s) infinite;
+  animation:cover-petal-fall-0 var(--petal-duration, 8s) linear var(--petal-delay, 0s) infinite;
 }
 
 .cover-petal-1{
@@ -622,23 +713,96 @@
   opacity:.7;
 }
 
-@keyframes cover-petal-fall{
-  0%{
-    transform:translate3d(0, -10%, 0) rotate(0deg);
-    opacity:0;
-  }
-  8%{ opacity:.9; }
-  100%{
-    transform:translate3d(var(--petal-drift, 0), 115vh, 0) rotate(360deg);
-    opacity:.55;
-  }
+/* Drift baked into keyframes — CSS vars inside @keyframes are unreliable on Safari */
+.cover-petal-drift-0{
+  -webkit-animation-name:cover-petal-fall-0;
+  animation-name:cover-petal-fall-0;
+}
+.cover-petal-drift-1{
+  -webkit-animation-name:cover-petal-fall-1;
+  animation-name:cover-petal-fall-1;
+}
+.cover-petal-drift-2{
+  -webkit-animation-name:cover-petal-fall-2;
+  animation-name:cover-petal-fall-2;
+}
+.cover-petal-drift-3{
+  -webkit-animation-name:cover-petal-fall-3;
+  animation-name:cover-petal-fall-3;
+}
+.cover-petal-drift-4{
+  -webkit-animation-name:cover-petal-fall-4;
+  animation-name:cover-petal-fall-4;
 }
 
+@-webkit-keyframes cover-petal-fall-0{
+  0%{ -webkit-transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  8%{ opacity:.9; }
+  100%{ -webkit-transform:translate3d(-36px, 115vh, 0) rotate(360deg); opacity:.55; }
+}
+@keyframes cover-petal-fall-0{
+  0%{ transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  8%{ opacity:.9; }
+  100%{ transform:translate3d(-36px, 115vh, 0) rotate(360deg); opacity:.55; }
+}
+
+@-webkit-keyframes cover-petal-fall-1{
+  0%{ -webkit-transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  8%{ opacity:.9; }
+  100%{ -webkit-transform:translate3d(-18px, 115vh, 0) rotate(360deg); opacity:.55; }
+}
+@keyframes cover-petal-fall-1{
+  0%{ transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  8%{ opacity:.9; }
+  100%{ transform:translate3d(-18px, 115vh, 0) rotate(360deg); opacity:.55; }
+}
+
+@-webkit-keyframes cover-petal-fall-2{
+  0%{ -webkit-transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  8%{ opacity:.9; }
+  100%{ -webkit-transform:translate3d(0, 115vh, 0) rotate(360deg); opacity:.55; }
+}
+@keyframes cover-petal-fall-2{
+  0%{ transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  8%{ opacity:.9; }
+  100%{ transform:translate3d(0, 115vh, 0) rotate(360deg); opacity:.55; }
+}
+
+@-webkit-keyframes cover-petal-fall-3{
+  0%{ -webkit-transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  8%{ opacity:.9; }
+  100%{ -webkit-transform:translate3d(18px, 115vh, 0) rotate(360deg); opacity:.55; }
+}
+@keyframes cover-petal-fall-3{
+  0%{ transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  8%{ opacity:.9; }
+  100%{ transform:translate3d(18px, 115vh, 0) rotate(360deg); opacity:.55; }
+}
+
+@-webkit-keyframes cover-petal-fall-4{
+  0%{ -webkit-transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  8%{ opacity:.9; }
+  100%{ -webkit-transform:translate3d(36px, 115vh, 0) rotate(360deg); opacity:.55; }
+}
+@keyframes cover-petal-fall-4{
+  0%{ transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  8%{ opacity:.9; }
+  100%{ transform:translate3d(36px, 115vh, 0) rotate(360deg); opacity:.55; }
+}
+
+@-webkit-keyframes cover-kenburns{
+  from{ -webkit-transform:scale(1); }
+  to{ -webkit-transform:scale(1.12); }
+}
 @keyframes cover-kenburns{
   from{ transform:scale(1); }
   to{ transform:scale(1.12); }
 }
 
+@-webkit-keyframes cover-fade-in{
+  from{ opacity:0; -webkit-transform:translateY(8px); }
+  to{ opacity:1; -webkit-transform:translateY(0); }
+}
 @keyframes cover-fade-in{
   from{ opacity:0; transform:translateY(8px); }
   to{ opacity:1; transform:translateY(0); }
@@ -649,27 +813,42 @@
   .cover-envelope-liner,
   .cover-seal,
   .cover-enter,
-  .cover-copy{
+  .cover-copy,
+  .cover-opening .cover-envelope-back,
+  .cover-opening .cover-envelope-front,
+  .cover-opening .cover-envelope-flap{
+    -webkit-transition:none !important;
     transition:none !important;
+    -webkit-animation:none !important;
     animation:none !important;
   }
 
   .cover-couple-img{
+    -webkit-animation:none !important;
     animation:none !important;
   }
 
   .cover-petal{
+    -webkit-animation:none !important;
     animation:none !important;
     opacity:0 !important;
   }
 
   .cover-opening .cover-envelope-liner{
+    -webkit-transform:none;
     transform:none;
+  }
+
+  .cover-opening .cover-envelope-back,
+  .cover-opening .cover-envelope-front,
+  .cover-opening .cover-envelope-flap{
+    opacity:0;
   }
 
   .wedding-page .cover-page .cover-enter.is-visible,
   .cover-enter.is-visible{
     opacity:1;
+    -webkit-transform:none;
     transform:none;
   }
 }
