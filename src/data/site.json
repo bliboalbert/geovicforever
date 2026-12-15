@@ -35,17 +35,19 @@
       "Victoria"
     ],
     "imageSrc": "/site-assets/120a9aeef8d31ed0.jpg",
+    "imageWebpSrc": "/site-assets/120a9aeef8d31ed0.webp",
     "imageAlt": "George and Victoria standing together in kente",
     "dateLine": "June 19, 2027 · Lexington & Georgetown, Kentucky"
   },
   "welcome": {
     "imageSrc": "/site-assets/couple-welcome.jpeg",
+    "imageWebpSrc": "/site-assets/couple-welcome.webp",
     "imageAlt": "George and Victoria smiling at each other on a staircase",
     "greeting": "We would be honored to celebrate with you.",
     "lead": "From church camp to forever.",
     "paragraphs": [
       "God has been writing our story longer than we knew. Friendship came first, and over time, it blossomed into a love more beautiful than we ever imagined. What started as a friendship has now brought us to the beginning of forever together.",
-      "Thank you for been here as we begin the next chapter, together."
+      "Thank you for being here as we begin the next chapter, together."
     ]
   },
   "countdown": {
@@ -96,7 +98,8 @@
   },
   "photoBand": {
     "text": "Two paths. One beautiful story.",
-    "imageSrc": "/site-assets/c345f464da00a331.jpg"
+    "imageSrc": "/site-assets/c345f464da00a331.jpg",
+    "imageWebpSrc": "/site-assets/c345f464da00a331.webp"
   },
   "journey": {
     "heading": "Our Journey",
@@ -232,8 +235,8 @@
         },
         {
           "label": "Apple Calendar",
-          "href": "data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-%2F%2FGEOVIC%2F%2FWedding%2F%2FEN%0D%0ACALSCALE%3AGREGORIAN%0D%0AMETHOD%3APUBLISH%0D%0ABEGIN%3AVEVENT%0D%0AUID%3Ageovic-wedding-20270619%40geovic-forever-celebration.lovable.app%0D%0ADTSTAMP%3A20261210T000000Z%0D%0ADTSTART%3A20270619T180000Z%0D%0ADTEND%3A20270620T000000Z%0D%0ASUMMARY%3AGeorge%20%26%20Victoria%E2%80%99s%20Wedding%0D%0ALOCATION%3A2009%20Family%20Circle%5C%2C%20Lexington%5C%2C%20Kentucky%2040505%0D%0ADESCRIPTION%3ASaturday%5C%2C%20June%2019%5C%2C%202027.%20All%20times%20Eastern.%20Ceremony%3A%202%3A00%E2%80%93%0D%0A%203%3A30%20PM%20at%202009%20Family%20Circle%5C%2C%20Lexington%5C%2C%20Kentucky%2040505.%20Travel%20to%20Geor%0D%0A%20getown%3A%203%3A30%E2%80%934%3A15%20PM.%20Cocktail%20hour%3A%204%3A15%E2%80%935%3A00%20PM%20at%20101%20Kaden%20Ln%5C%2C%20George%0D%0A%20town%5C%2C%20Kentucky%2040324.%20Reception%3A%205%3A00%E2%80%938%3A00%20PM%20at%20101%20Kaden%20Ln%5C%2C%20George%0D%0A%20town%5C%2C%20Kentucky%2040324.%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A",
-          "hrefDecoded": "data:text/calendar;charset=utf-8,BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//GEOVIC//Wedding//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:geovic-wedding-20270619@geovic-forever-celebration.lovable.app\r\nDTSTAMP:20261210T000000Z\r\nDTSTART:20270619T180000Z\r\nDTEND:20270620T000000Z\r\nSUMMARY:George & Victoria’s Wedding\r\nLOCATION:2009 Family Circle\\, Lexington\\, Kentucky 40505\r\nDESCRIPTION:Saturday\\, June 19\\, 2027. All times Eastern. Ceremony: 2:00–\r\n 3:30 PM at 2009 Family Circle\\, Lexington\\, Kentucky 40505. Travel to Geor\r\n getown: 3:30–4:15 PM. Cocktail hour: 4:15–5:00 PM at 101 Kaden Ln\\, George\r\n town\\, Kentucky 40324. Reception: 5:00–8:00 PM at 101 Kaden Ln\\, George\r\n town\\, Kentucky 40324.\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+          "href": "/geovic-wedding.ics",
+          "hrefDecoded": "/geovic-wedding.ics"
         },
         {
           "label": "Outlook",
@@ -376,11 +379,7 @@
         "label": "Explore Airbnbs",
         "url": "https://www.airbnb.com/lexington-ky/stays"
       }
-    },
-    "outroParagraphs": [
-      "We encourage our out-of-town guests to make their accommodations early as the date approaches.",
-      "We can't wait to celebrate with you!"
-    ]
+    }
   },
   "rsvp": {
     "kicker": "Kindly Respond",
@@ -443,7 +442,8 @@
     "imageSrc": "/site-assets/couple-rsvp.jpeg",
     "imageAlt": "George and Victoria holding hands outside the courthouse",
     "endpoint": "https://script.google.com/macros/s/AKfycby0Jr2vFQhBZ9bWBXB2im5DfTHzayRsSIQEQ1sSkgjGTxyizYnMLNiG6ciJW0Q0kcD0jg/exec",
-    "localStorageKey": "geovic-rsvp-id"
+    "localStorageKey": "geovic-rsvp-id",
+    "imageWebpSrc": "/site-assets/couple-rsvp.webp"
   },
   "gifts": {
     "captionScript": "Written In The Stars",
@@ -462,7 +462,8 @@
     "cashApp": {
       "handle": "$GeorgeAmissah5",
       "url": "https://cash.app/$GeorgeAmissah5"
-    }
+    },
+    "imageWebpSrc": "/site-assets/couple-gifts.webp"
   },
   "closing": {
     "names": "George & Victoria",

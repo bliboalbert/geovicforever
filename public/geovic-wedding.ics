@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GEOVIC//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:geovic-wedding-20270619@geovicforever.com
+DTSTAMP:20261215T000000Z
+DTSTART:20270619T180000Z
+DTEND:20270620T000000Z
+SUMMARY:George & Victoria’s Wedding
+LOCATION:2009 Family Circle\, Lexington\, Kentucky 40505
+DESCRIPTION:Saturday\, June 19\, 2027. All times Eastern. Ceremony: 2:00–3:30 PM at 2009 Family Circle\, Lexington\, Kentucky 40505. Travel to Georgetown: 3:30–4:15 PM. Cocktail hour: 4:15–5:00 PM at 101 Kaden Ln\, Georgetown\, Kentucky 40324. Reception: 5:00–8:00 PM at 101 Kaden Ln\, Georgetown\, Kentucky 40324.
+END:VEVENT
+END:VCALENDAR
