@@ -677,7 +677,11 @@
   }
 }
 
-/* —— Petals —— */
+/* —— Petals (iOS Safari / Brave WebKit) ——
+   Do NOT put custom properties in the `animation` shorthand. Safari often
+   invalidates the whole declaration; duration then defaults to 0s and petals
+   never leave top:-8% (clipped by overflow). Drive duration/delay via inline
+   longhands from JS. Animate `top` (% of .cover-petals) instead of 115vh. */
 .cover-petals{
   position:absolute;
   inset:0;
@@ -689,14 +693,24 @@
 .cover-petal{
   position:absolute;
   top:-8%;
-  left:var(--petal-left, 50%);
-  width:var(--petal-size, 14px);
-  height:calc(var(--petal-size, 14px) * 1.35);
+  left:50%;
+  width:14px;
+  height:19px;
   border-radius:60% 40% 60% 40%;
   opacity:.85;
-  /* No will-change: many promoted layers blank the compositor on iOS */
-  -webkit-animation:cover-petal-fall-0 var(--petal-duration, 8s) linear var(--petal-delay, 0s) infinite;
-  animation:cover-petal-fall-0 var(--petal-duration, 8s) linear var(--petal-delay, 0s) infinite;
+  /* Longhands only — never `animation: name var(--dur) ...` on iOS */
+  -webkit-animation-name:cover-petal-fall-0;
+  animation-name:cover-petal-fall-0;
+  -webkit-animation-timing-function:linear;
+  animation-timing-function:linear;
+  -webkit-animation-iteration-count:infinite;
+  animation-iteration-count:infinite;
+  -webkit-animation-fill-mode:backwards;
+  animation-fill-mode:backwards;
+  -webkit-animation-duration:8s;
+  animation-duration:8s;
+  -webkit-animation-delay:0s;
+  animation-delay:0s;
 }
 
 .cover-petal-1{
@@ -713,7 +727,6 @@
   opacity:.7;
 }
 
-/* Drift baked into keyframes — CSS vars inside @keyframes are unreliable on Safari */
 .cover-petal-drift-0{
   -webkit-animation-name:cover-petal-fall-0;
   animation-name:cover-petal-fall-0;
@@ -735,59 +748,60 @@
   animation-name:cover-petal-fall-4;
 }
 
+/* top % is relative to .cover-petals (positioned); rotate/drift via transform */
 @-webkit-keyframes cover-petal-fall-0{
-  0%{ -webkit-transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  0%{ top:-8%; -webkit-transform:translateX(0) rotate(0deg); opacity:0; }
   8%{ opacity:.9; }
-  100%{ -webkit-transform:translate3d(-36px, 115vh, 0) rotate(360deg); opacity:.55; }
+  100%{ top:108%; -webkit-transform:translateX(-36px) rotate(360deg); opacity:.55; }
 }
 @keyframes cover-petal-fall-0{
-  0%{ transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  0%{ top:-8%; transform:translateX(0) rotate(0deg); opacity:0; }
   8%{ opacity:.9; }
-  100%{ transform:translate3d(-36px, 115vh, 0) rotate(360deg); opacity:.55; }
+  100%{ top:108%; transform:translateX(-36px) rotate(360deg); opacity:.55; }
 }
 
 @-webkit-keyframes cover-petal-fall-1{
-  0%{ -webkit-transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  0%{ top:-8%; -webkit-transform:translateX(0) rotate(0deg); opacity:0; }
   8%{ opacity:.9; }
-  100%{ -webkit-transform:translate3d(-18px, 115vh, 0) rotate(360deg); opacity:.55; }
+  100%{ top:108%; -webkit-transform:translateX(-18px) rotate(360deg); opacity:.55; }
 }
 @keyframes cover-petal-fall-1{
-  0%{ transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  0%{ top:-8%; transform:translateX(0) rotate(0deg); opacity:0; }
   8%{ opacity:.9; }
-  100%{ transform:translate3d(-18px, 115vh, 0) rotate(360deg); opacity:.55; }
+  100%{ top:108%; transform:translateX(-18px) rotate(360deg); opacity:.55; }
 }
 
 @-webkit-keyframes cover-petal-fall-2{
-  0%{ -webkit-transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  0%{ top:-8%; -webkit-transform:translateX(0) rotate(0deg); opacity:0; }
   8%{ opacity:.9; }
-  100%{ -webkit-transform:translate3d(0, 115vh, 0) rotate(360deg); opacity:.55; }
+  100%{ top:108%; -webkit-transform:translateX(0) rotate(360deg); opacity:.55; }
 }
 @keyframes cover-petal-fall-2{
-  0%{ transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  0%{ top:-8%; transform:translateX(0) rotate(0deg); opacity:0; }
   8%{ opacity:.9; }
-  100%{ transform:translate3d(0, 115vh, 0) rotate(360deg); opacity:.55; }
+  100%{ top:108%; transform:translateX(0) rotate(360deg); opacity:.55; }
 }
 
 @-webkit-keyframes cover-petal-fall-3{
-  0%{ -webkit-transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  0%{ top:-8%; -webkit-transform:translateX(0) rotate(0deg); opacity:0; }
   8%{ opacity:.9; }
-  100%{ -webkit-transform:translate3d(18px, 115vh, 0) rotate(360deg); opacity:.55; }
+  100%{ top:108%; -webkit-transform:translateX(18px) rotate(360deg); opacity:.55; }
 }
 @keyframes cover-petal-fall-3{
-  0%{ transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  0%{ top:-8%; transform:translateX(0) rotate(0deg); opacity:0; }
   8%{ opacity:.9; }
-  100%{ transform:translate3d(18px, 115vh, 0) rotate(360deg); opacity:.55; }
+  100%{ top:108%; transform:translateX(18px) rotate(360deg); opacity:.55; }
 }
 
 @-webkit-keyframes cover-petal-fall-4{
-  0%{ -webkit-transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  0%{ top:-8%; -webkit-transform:translateX(0) rotate(0deg); opacity:0; }
   8%{ opacity:.9; }
-  100%{ -webkit-transform:translate3d(36px, 115vh, 0) rotate(360deg); opacity:.55; }
+  100%{ top:108%; -webkit-transform:translateX(36px) rotate(360deg); opacity:.55; }
 }
 @keyframes cover-petal-fall-4{
-  0%{ transform:translate3d(0, -10%, 0) rotate(0deg); opacity:0; }
+  0%{ top:-8%; transform:translateX(0) rotate(0deg); opacity:0; }
   8%{ opacity:.9; }
-  100%{ transform:translate3d(36px, 115vh, 0) rotate(360deg); opacity:.55; }
+  100%{ top:108%; transform:translateX(36px) rotate(360deg); opacity:.55; }
 }
 
 @-webkit-keyframes cover-kenburns{
