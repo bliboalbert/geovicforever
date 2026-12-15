@@ -15,6 +15,12 @@ export const GATED_HASHES = new Set([
   'gifts',
 ])
 
+/**
+ * Shareable deep links: open without a prior outline unlock
+ * (e.g. invite texts pointing at RSVP or details).
+ */
+export const SHAREABLE_DEEP_LINKS = new Set(['rsvp', 'details'])
+
 /** Outline destinations guests can open one-at-a-time. */
 export type OutlineTarget =
   | 'journey'

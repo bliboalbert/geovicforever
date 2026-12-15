@@ -32,9 +32,13 @@ By default the form POSTs to the live Google Apps Script endpoint used by geovic
 
 ## Pages
 
-- `/` — full marketing + RSVP single page
+- `/` — hero, welcome, Celebration outline, then soft-gated sections (story, details, stay, RSVP, gifts)
 - `/bridalhtml-3a6a09d13fb4ee8e` — The Wedding Party (also linked as `/bridal`)
+- Shareable deep links: `/#rsvp` and `/#details` open without a prior outline unlock
+- Static: `/robots.txt`, `/sitemap.xml`, `/geovic-wedding.ics`
 
 ## Content
 
 Copy and links live in `src/data/site.json` and `src/data/bridal.json` for easy edits.
+
+Production deploys from GitHub `main` via Vercel auto-deploy on merge.

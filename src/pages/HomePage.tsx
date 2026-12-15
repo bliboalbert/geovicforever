@@ -4,6 +4,7 @@ import SiteHeader from '../components/SiteHeader'
 import Countdown from '../components/Countdown'
 import RsvpForm from '../components/RsvpForm'
 import OutlineSectionNav from '../components/OutlineSectionNav'
+import BgImage from '../components/BgImage'
 import {
   ArrowUpRight,
   CalendarPlus,
@@ -12,6 +13,7 @@ import {
 import { useEffect, useState, type MouseEvent } from 'react'
 import {
   GATED_HASHES,
+  SHAREABLE_DEEP_LINKS,
   getActiveOutlineSection,
   outlineTargetFromHref,
   setActiveOutlineSection,
@@ -31,15 +33,22 @@ function boldHamburg(text: string) {
   )
 }
 
+function initialActiveSection(): OutlineTarget | null {
+  const hash = window.location.hash.replace(/^#/, '')
+  const target = outlineTargetFromHref(`#${hash}`)
+  if (!target) return null
+  if (SHAREABLE_DEEP_LINKS.has(hash)) {
+    setActiveOutlineSection(target)
+    return target
+  }
+  const allowed = getActiveOutlineSection()
+  return allowed === target ? target : null
+}
+
 export default function HomePage() {
   const [storyOpen, setStoryOpen] = useState(false)
   const [activeSection, setActiveSection] = useState<OutlineTarget | null>(
-    () => {
-      const hash = window.location.hash.replace(/^#/, '')
-      const target = outlineTargetFromHref(`#${hash}`)
-      const allowed = getActiveOutlineSection()
-      return target && allowed === target ? target : null
-    },
+    initialActiveSection,
   )
   const [pendingHash, setPendingHash] = useState<string | null>(null)
   const visibleChapters = site.journey.chapters.filter((c) => !c.inStoryMore)
@@ -51,8 +60,24 @@ export default function HomePage() {
 
       if (hash && GATED_HASHES.has(hash)) {
         const target = outlineTargetFromHref(`#${hash}`)
+        if (!target) {
+          setActiveOutlineSection(null)
+          setActiveSection(null)
+          window.history.replaceState(null, '', '/#outline')
+          setPendingHash('outline')
+          return
+        }
+
+        // Allowlisted share targets open without a prior outline unlock.
+        if (SHAREABLE_DEEP_LINKS.has(hash)) {
+          setActiveOutlineSection(target)
+          setActiveSection(target)
+          setPendingHash(hash)
+          return
+        }
+
         const allowed = getActiveOutlineSection()
-        if (!target || allowed !== target) {
+        if (allowed !== target) {
           setActiveOutlineSection(null)
           setActiveSection(null)
           window.history.replaceState(null, '', '/#outline')
@@ -134,10 +159,13 @@ export default function HomePage() {
       <SiteHeader />
 
       <section className="screen center hero" id="home">
-        <img
+        <BgImage
           className="bg"
           src={site.hero.imageSrc}
+          webpSrc={site.hero.imageWebpSrc}
           alt={site.hero.imageAlt}
+          width={1080}
+          height={1604}
         />
         <div className="veil" aria-hidden="true" />
         <div className="inner">
@@ -159,11 +187,14 @@ export default function HomePage() {
 
       <figure className="captioned-photo" id="welcome">
         <div className="screen center welcome">
-          <img
+          <BgImage
             className="bg"
             src={site.welcome.imageSrc}
+            webpSrc={site.welcome.imageWebpSrc}
             alt={site.welcome.imageAlt}
             loading="lazy"
+            width={1066}
+            height={1600}
           />
         </div>
         <figcaption className="photo-caption">
@@ -236,11 +267,14 @@ export default function HomePage() {
         <>
           <figure className="captioned-photo" id="journey">
             <div className="photo-band">
-              <img
+              <BgImage
                 className="bg"
                 src={site.photoBand.imageSrc}
+                webpSrc={site.photoBand.imageWebpSrc}
                 alt="George and Victoria together in kente"
                 loading="lazy"
+                width={1200}
+                height={1204}
               />
             </div>
             <figcaption className="photo-caption">
@@ -409,12 +443,9 @@ export default function HomePage() {
               ))}
             </ul>
             <h3>{site.stay.airbnb.heading}</h3>
-            <p>
-              If you prefer the comfort of a home away from home, there are many
-              Airbnb options throughout Lexington. For a convenient stay, we
-              recommend searching in the{' '}
-              <strong>Hamburg / East Lexington area</strong>.
-            </p>
+            {site.stay.airbnb.paragraphs.slice(0, 1).map((p) => (
+              <p key={p}>{boldHamburg(p)}</p>
+            ))}
             <p>
               <a
                 className="guest-text-link"
@@ -425,7 +456,7 @@ export default function HomePage() {
                 {site.stay.airbnb.exploreLink.label} <ArrowUpRight size={14} />
               </a>
             </p>
-            {site.stay.outroParagraphs.map((p) => (
+            {site.stay.airbnb.paragraphs.slice(1).map((p) => (
               <p key={p}>{p}</p>
             ))}
             <OutlineSectionNav
@@ -447,6 +478,7 @@ export default function HomePage() {
             endpoint={site.rsvp.endpoint}
             localStorageKey={site.rsvp.localStorageKey}
             imageSrc={site.rsvp.imageSrc}
+            imageWebpSrc={site.rsvp.imageWebpSrc}
             imageAlt={site.rsvp.imageAlt}
           />
           <div className="screen">
@@ -465,11 +497,14 @@ export default function HomePage() {
         <>
           <figure className="captioned-photo" id="gifts">
             <div className="photo-band gifts-band">
-              <img
+              <BgImage
                 className="bg"
                 src={site.gifts.imageSrc}
+                webpSrc={site.gifts.imageWebpSrc}
                 alt="George and Victoria embracing by a window in black and white"
                 loading="lazy"
+                width={1066}
+                height={1600}
               />
             </div>
             <figcaption className="photo-caption gift-caption">
