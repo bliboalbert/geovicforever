@@ -293,20 +293,21 @@ export default function CoverPage({ onEnter }: Props) {
         {showPetals && (
           <div className="cover-petals" aria-hidden="true">
             {Array.from({ length: petalCount }, (_, i) => {
-              const drift = ((i % 5) - 2) * 18
+              const size = 12 + (i % 4) * 4
               return (
                 <span
                   key={i}
                   className={`cover-petal cover-petal-${(i % 3) + 1} cover-petal-drift-${i % 5}`}
                   style={
                     {
-                      '--petal-left': `${4 + ((i * 37) % 92)}%`,
-                      '--petal-delay': `${(i * 0.45) % 6}s`,
-                      '--petal-duration': `${7 + (i % 5)}s`,
-                      '--petal-size': `${12 + (i % 4) * 4}px`,
-                      // Keep for browsers that interpolate custom props in keyframes;
-                      // drift-* classes below avoid relying on that (Safari quirk).
-                      '--petal-drift': `${drift}px`,
+                      // Real CSS longhands — iOS Safari drops `animation` shorthand
+                      // when duration/delay come from custom properties, leaving
+                      // duration 0s so petals never leave top:-8% (clipped).
+                      left: `${4 + ((i * 37) % 92)}%`,
+                      width: `${size}px`,
+                      height: `${Math.round(size * 1.35)}px`,
+                      animationDuration: `${7 + (i % 5)}s`,
+                      animationDelay: `${(i * 0.45) % 6}s`,
                     } as CSSProperties
                   }
                 />
