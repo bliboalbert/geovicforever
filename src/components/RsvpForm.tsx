@@ -145,27 +145,42 @@ export default function RsvpForm({
         return
       }
 
+      // text/plain avoids a CORS preflight; credentials omit keeps the
+      // anonymous Apps Script web app from confusing signed-in Google sessions.
       const res = await fetch(resolvedEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload),
+        credentials: 'omit',
+        redirect: 'follow',
       })
-      let ok = res.ok
+      let data: { ok?: boolean; error?: string } | null = null
       try {
-        const data = await res.json()
-        if (data && data.ok === false) ok = false
+        data = (await res.json()) as { ok?: boolean; error?: string }
       } catch {
-        // Apps Script sometimes returns plain text
+        // Apps Script ContentService may return plain text after redirect.
       }
-      if (!ok) throw new Error('save failed')
+      if (!res.ok || data?.ok === false) {
+        const err = data?.error
+        if (err === 'invalid email' || err === 'invalid payload') {
+          setStatus('Please check your details and try again.')
+        } else {
+          setStatus(
+            'We could not save your reply right now. Please try again in a moment.',
+          )
+        }
+        statusRef.current?.focus()
+        return
+      }
       setStatus(
         'Thank you. Your reply is saved and a confirmation email is on its way. If anything changes, send it again from this browser.',
       )
       setButtonLabel('Update RSVP')
       statusRef.current?.focus()
     } catch {
+      // Typical when the Apps Script deploy is not public (401 → browser CORS).
       setStatus(
-        'We could not save your reply. Please check your connection and try again.',
+        'We could not save your reply right now. Please try again in a moment.',
       )
       statusRef.current?.focus()
     } finally {

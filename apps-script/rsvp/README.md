@@ -20,28 +20,49 @@ Frontend payload (unchanged):
 
 ## Why replace the live script
 
-The published `/exec` endpoint already accepts this payload and returns `{ ok: true }`, but the older deploy was missing a reliable Email sheet column and invitee confirmation. Use this single `Code.gs` (do not paste old + new together).
+The published `/exec` endpoint already accepts this payload and returns `{ ok: true }` when access is public, but the older deploy was missing a reliable Email sheet column and invitee confirmation. Use this single `Code.gs` (do not paste old + new together).
 
 `Code.gs` in this folder:
 
 - Ensures an **Email** header/column and stores `email` on every insert/update
 - Emails the invitee a confirmation
 - Emails the couple at `NOTIFY_EMAIL` with name / attending / dietary / transportation / updated
+- Exposes a public `doGet` health check (`version: 2`) so you can verify the deploy without submitting an RSVP
 
-## Deploy (keeps the existing site URL)
+## Deploy (keeps the existing site URL) — required for production
+
+If guests see **“We could not save your reply. Please check your connection…”** while online, the `/exec` web app is almost always **not public** (Google returns 401 / a sign-in redirect; the browser reports that as CORS). Fix with a correct redeploy:
 
 1. Open the Google Sheet that already receives RSVPs.
 2. **Extensions → Apps Script**.
-3. Replace the project’s entire `Code.gs` with [`Code.gs`](./Code.gs) from this repo (overwrite; do not concatenate).
-4. **Deploy → Manage deployments →** pencil on the active Web app → **New version** → **Deploy**.
-   - Leave **Execute as** = *Me* and **Who has access** = *Anyone* (same as today).
-   - This keeps the existing `/macros/s/…/exec` URL used in `src/data/site.json`, so no frontend change is required.
-5. Submit a test RSVP with your own email. Confirm:
-   - A new/updated row includes **Email**.
-   - You (invitee) receive `GEOVIC Forever — RSVP received` (or `… updated`).
-   - The couple inbox (`NOTIFY_EMAIL`) receives the notification with name / attending / dietary / transportation / updated.
+3. **Select all** in `Code.gs` and **delete**, then paste **only** [`Code.gs`](./Code.gs) from this repo (overwrite; never concatenate an older script above/below it).
+4. Click **Save**.
+5. **Deploy → Manage deployments →** pencil on the **existing** Web app → **New version** → **Deploy**.
+   - **Execute as** = *Me*
+   - **Who has access** = *Anyone* (not “Only myself”, not “Anyone with a Google account”)
+   - Approve any **MailApp / Sheets** permission prompts (required after adding invitee email)
+   - Prefer editing the existing deployment so the `/macros/s/…/exec` URL in `src/data/site.json` stays the same
+6. **Smoke test (do this in a private/incognito window, logged out of Google):**
+   - Open the same `/exec` URL the site uses
+   - You must see JSON similar to: `{"ok":true,"service":"geovic-rsvp","version":2}`
+   - If you get a Google **sign-in** page, access is still wrong — repeat step 5
+7. Submit a test RSVP with your own email from [geovicforever.com/#rsvp](https://www.geovicforever.com/#rsvp). Confirm:
+   - A new/updated row includes **Email**
+   - You (invitee) receive `GEOVIC Forever — RSVP received` (or `… updated`)
+   - The couple inbox (`NOTIFY_EMAIL`) receives the notification
 
-If you create a brand-new deployment instead of a new version, copy the new `/exec` URL into Vercel as `VITE_RSVP_ENDPOINT` (or update `src/data/site.json` `rsvp.endpoint`) and redeploy the site.
+If you create a **brand-new** deployment instead of a new version, copy the new `/exec` URL into Vercel as `VITE_RSVP_ENDPOINT` (or update `src/data/site.json` `rsvp.endpoint`) and redeploy the site.
+
+### Troubleshooting the live “connection” error
+
+| Symptom | Meaning | Fix |
+|---|---|---|
+| Incognito GET `/exec` → Google login | Web app not `Anyone` | Redeploy with **Who has access: Anyone** |
+| POST `/exec` → HTTP 401 HTML | Same / deployment missing | Edit existing web app → New version → Anyone |
+| Browser console: CORS / `net::ERR_FAILED` on `/exec` | Auth error page has no CORS headers | Same as above (not a site or Wi‑Fi bug) |
+| GET works (`version: 2`) but form still fails | Rare client/network issue | Hard-refresh; confirm `site.json` endpoint matches the deployment URL |
+
+No Vercel env vars are required for the default setup.
 
 ## Optional Script Properties
 
