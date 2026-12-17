@@ -138,7 +138,7 @@ export default function RsvpForm({
       if (stub) {
         await new Promise((r) => setTimeout(r, 400))
         setStatus(
-          'Thank you. Your reply is saved (local stub). If anything changes, send it again from this browser.',
+          'Thank you. Your reply is saved (local stub; no email sent). If anything changes, send it again from this browser.',
         )
         setButtonLabel('Update RSVP')
         statusRef.current?.focus()
@@ -159,7 +159,7 @@ export default function RsvpForm({
       }
       if (!ok) throw new Error('save failed')
       setStatus(
-        'Thank you. Your reply is saved. If anything changes, send it again from this browser.',
+        'Thank you. Your reply is saved and a confirmation email is on its way. If anything changes, send it again from this browser.',
       )
       setButtonLabel('Update RSVP')
       statusRef.current?.focus()
