@@ -1,9 +1,18 @@
 /**
- * GEOVIC Forever — RSVP web app
+ * GEOVIC Forever — RSVP web app (version 2)
  *
- * Bound this script to the RSVP Google Sheet (Extensions → Apps Script),
- * then Deploy → Manage deployments → Edit → New version (keeps the same
- * /exec URL that the site already calls).
+ * CRITICAL — production RSVP fails with a browser CORS / “check your connection”
+ * error when this web app is not public. Deploy requirements:
+ *   - Overwrite Code.gs entirely (never paste old + new together)
+ *   - Deploy → Manage deployments → edit the EXISTING Web app → New version
+ *   - Execute as: Me
+ *   - Who has access: Anyone   ← must NOT be “Only myself” or “Anyone with Google account”
+ *   - Approve MailApp / Sheets permissions when Google prompts
+ *
+ * Smoke test (must pass before guests can RSVP):
+ *   Open the /exec URL in a private/incognito window while logged OUT of Google.
+ *   You must see JSON like {"ok":true,"service":"geovic-rsvp","version":2}
+ *   A Google sign-in page means access is wrong — redeploy with Anyone.
  *
  * Expects JSON POST body (text/plain or application/json):
  *   { replyId, name, email, attending, dietary, transportation }
@@ -127,9 +136,14 @@ function doPost(e) {
 }
 
 function doGet() {
-  return ContentService.createTextOutput('GEOVIC Forever RSVP endpoint').setMimeType(
-    ContentService.MimeType.TEXT,
-  )
+  // Public health check used after deploy. If this redirects to Google login for
+  // anonymous visitors, Who has access is not "Anyone" and the site RSVP form
+  // will fail with a CORS / connection-style error.
+  return json_({
+    ok: true,
+    service: 'geovic-rsvp',
+    version: 2,
+  })
 }
 
 function getSheet_() {
