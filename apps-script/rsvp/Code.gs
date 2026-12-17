@@ -9,7 +9,14 @@
  *   { replyId, name, email, attending, dietary, transportation }
  *
  * Returns: { ok: true, updated: boolean } or { ok: false, error?: string }
+ *
+ * Emails:
+ *   1) Invitee confirmation → data.email
+ *   2) Couple notification → NOTIFY_EMAIL (same pattern as the previous live script)
  */
+
+// Couple notification inbox (Apps Script only — not exposed on the website).
+var NOTIFY_EMAIL = 'bessahvictoria72@gmail.com'
 
 var HEADER_ALIASES = {
   timestamp: ['timestamp', 'submitted', 'submitted at', 'created'],
@@ -88,9 +95,9 @@ function doPost(e) {
       sheet.appendRow(rowValues)
     }
 
-    var mail = { sent: false }
+    var mail = { invitee: false, couple: false }
     try {
-      mail = sendConfirmation_({
+      mail = sendEmails_({
         name: name,
         email: email,
         attending: attending,
@@ -101,12 +108,19 @@ function doPost(e) {
     } catch (mailErr) {
       // Sheet write already succeeded; do not fail the RSVP if MailApp is blocked/quota'd.
       mail = {
-        sent: false,
+        invitee: false,
+        couple: false,
         reason: String(mailErr && mailErr.message ? mailErr.message : mailErr),
       }
     }
 
-    return json_({ ok: true, updated: updated, emailed: !!mail.sent })
+    return json_({
+      ok: true,
+      updated: updated,
+      emailed: !!(mail.invitee || mail.couple),
+      emailedInvitee: !!mail.invitee,
+      emailedCouple: !!mail.couple,
+    })
   } catch (err) {
     return json_({ ok: false, error: String(err && err.message ? err.message : err) })
   }
@@ -241,22 +255,25 @@ function isValidEmail_(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 }
 
-function sendConfirmation_(data) {
+function sendEmails_(data) {
   var props = PropertiesService.getScriptProperties()
+  var result = { invitee: false, couple: false }
   if (props.getProperty('DISABLE_CONFIRMATION_EMAIL') === '1') {
-    return { sent: false, reason: 'disabled' }
+    result.reason = 'disabled'
+    return result
   }
 
   var fromName = props.getProperty('FROM_NAME') || 'George & Victoria'
   var subjectPrefix = props.getProperty('EMAIL_SUBJECT_PREFIX') || 'GEOVIC Forever'
-  var attendingLabel = data.attending === 'yes' ? 'Yes, you will be there' : "You can't make it"
-  var rideLine =
-    data.attending === 'yes'
-      ? 'Transportation to the reception: ' +
-        (data.transportation === 'yes' ? 'Yes' : data.transportation === 'no' ? 'No' : 'Not specified')
-      : null
+  var attendingGuest =
+    data.attending === 'yes' ? 'Yes, you will be there' : "You can't make it"
+  var attendingCouple = data.attending === 'yes' ? 'Yes' : 'No'
+  var rideLabel =
+    data.transportation === 'yes' ? 'Yes' : data.transportation === 'no' ? 'No' : 'Not specified'
+  var notifyTo = String(props.getProperty('NOTIFY_EMAIL') || NOTIFY_EMAIL || '').trim()
 
-  var lines = [
+  // 1) Invitee confirmation
+  var inviteeLines = [
     'Dear ' + data.name + ',',
     '',
     data.updated
@@ -264,15 +281,15 @@ function sendConfirmation_(data) {
       : 'Thank you for your RSVP for George & Victoria’s wedding.',
     '',
     'Your reply:',
-    '• Attending: ' + attendingLabel,
+    '• Attending: ' + attendingGuest,
   ]
   if (data.dietary) {
-    lines.push('• Dietary notes: ' + data.dietary)
+    inviteeLines.push('• Dietary notes: ' + data.dietary)
   }
-  if (rideLine) {
-    lines.push('• ' + rideLine)
+  if (data.attending === 'yes') {
+    inviteeLines.push('• Transportation to the reception: ' + rideLabel)
   }
-  lines.push(
+  inviteeLines.push(
     '',
     'If anything changes, you can submit the form again from the same browser and we will update your reply.',
     '',
@@ -280,18 +297,40 @@ function sendConfirmation_(data) {
     fromName,
   )
 
-  var subject =
-    subjectPrefix +
-    (data.updated ? ' — RSVP updated' : ' — RSVP received')
-
   MailApp.sendEmail({
     to: data.email,
-    subject: subject,
+    subject: subjectPrefix + (data.updated ? ' — RSVP updated' : ' — RSVP received'),
     name: fromName,
-    body: lines.join('\n'),
+    body: inviteeLines.join('\n'),
   })
+  result.invitee = true
 
-  return { sent: true }
+  // 2) Couple notification (same pattern as the previous live script)
+  if (notifyTo && isValidEmail_(notifyTo)) {
+    var coupleLines = [
+      data.updated ? 'Updated RSVP' : 'New RSVP',
+      '',
+      'Name: ' + data.name,
+      'Email: ' + data.email,
+      'Attending: ' + attendingCouple,
+      'Dietary: ' + (data.dietary || '(none)'),
+      'Transportation: ' + (data.attending === 'yes' ? rideLabel : 'n/a'),
+      'Updated: ' + (data.updated ? 'yes' : 'no'),
+    ]
+
+    MailApp.sendEmail({
+      to: notifyTo,
+      subject:
+        subjectPrefix +
+        (data.updated ? ' — RSVP updated: ' : ' — RSVP: ') +
+        data.name,
+      name: fromName,
+      body: coupleLines.join('\n'),
+    })
+    result.couple = true
+  }
+
+  return result
 }
 
 function json_(obj) {
