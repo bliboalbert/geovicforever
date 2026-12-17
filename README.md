@@ -25,7 +25,7 @@ npm run preview
 
 ### RSVP
 
-By default the form POSTs to the live Google Apps Script endpoint used by geovicforever.com (same payload shape / `localStorage` reply id).
+By default the form POSTs to the live Google Apps Script endpoint (same payload shape / `localStorage` reply id). The backend that writes the Google Sheet and emails the invitee lives in [`apps-script/rsvp/`](./apps-script/rsvp/) — deploy that `Code.gs` as a new version of the existing web app so the Email column is populated and a confirmation is sent. See [`apps-script/rsvp/README.md`](./apps-script/rsvp/README.md).
 
 - Stub locally (no network write): `VITE_RSVP_STUB=1 npm run dev`
 - Override endpoint: `VITE_RSVP_ENDPOINT=https://… npm run dev`
