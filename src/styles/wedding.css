@@ -163,7 +163,7 @@ overflow:hidden}
 .wedding-page .hero>.bg,
 .wedding-page .hero>.bg-picture{
 object-fit:cover;
-object-position:center 30%;
+object-position:center 18%;
 z-index:-3;
 width:100%;
 height:100%;
@@ -175,7 +175,7 @@ display:block}
 
 .wedding-page .hero>.bg-picture>.bg{
 object-fit:cover;
-object-position:center 30%;
+object-position:center 18%;
 width:100%;
 height:100%}
 
@@ -351,7 +351,7 @@ overflow:hidden}
 .wedding-page .welcome>.bg,
 .wedding-page .welcome>.bg-picture{
 object-fit:cover;
-object-position:center 32%;
+object-position:center 24%;
 z-index:-3;
 width:100%;
 height:100%;
@@ -363,7 +363,7 @@ display:block}
 
 .wedding-page .welcome>.bg-picture>.bg{
 object-fit:cover;
-object-position:center 32%;
+object-position:center 24%;
 width:100%;
 height:100%}
 
@@ -452,7 +452,7 @@ overflow:hidden}
 .wedding-page .photo-band>.bg,
 .wedding-page .photo-band>.bg-picture{
 object-fit:cover;
-object-position:center 25%;
+object-position:center 20%;
 z-index:-3;
 width:100%;
 height:100%;
@@ -464,7 +464,7 @@ display:block}
 
 .wedding-page .photo-band>.bg-picture>.bg{
 object-fit:cover;
-object-position:center 25%;
+object-position:center 20%;
 width:100%;
 height:100%}
 
@@ -708,7 +708,8 @@ display:grid}
 .wedding-page .panel>.bg-picture{
 aspect-ratio:3/2;
 object-fit:cover;
-object-position:center 72%;
+/* Landscape RSVP photo: keep a wide crop so faces aren't lost under facade. */
+object-position:center 62%;
 min-width:0;
 width:100%;
 max-width:100%;
@@ -721,7 +722,7 @@ overflow:hidden}
 
 .wedding-page .panel>.bg-picture>.bg{
 object-fit:cover;
-object-position:center 72%;
+object-position:center 62%;
 width:100%;
 height:100%;
 max-width:100%;
@@ -995,14 +996,34 @@ padding-top:0;
 padding-bottom:0;
 padding-left:0}
 
-/* Include .bg-picture: BgImage wraps WebP in <picture class="bg-picture">,
-   and sticky on that node was covering the RSVP form while scrolling. */
+/* Include .bg-picture: BgImage wraps WebP in <picture class="bg-picture">.
+   Landscape RSVP asset needs a portrait frame + zoom so faces dominate
+   (plain cover in a tall panel only shows facade; 3/2 shows the full scene tiny).
+   Sticky stays behind the form via .inner z-index. */
 .wedding-page section.panel>.bg,
 .wedding-page section.panel>.bg-picture{
+aspect-ratio:4/5;
+height:auto;
+max-height:calc(100svh - 96px);
+min-height:0;
+width:100%;
+max-width:100%;
+position:sticky;
+top:76px;
+align-self:start;
+overflow:hidden;
+z-index:0;
+object-fit:cover;
+object-position:center 55%}
+
+.wedding-page section.panel>.bg-picture>.bg{
 aspect-ratio:auto;
+width:100%;
 height:100%;
-min-height:560px;
-position:static}
+object-fit:cover;
+object-position:center 55%;
+transform-origin:50% 58%;
+transform:scale(1.88)}
 
 .wedding-page section.panel .inner{
 padding:96px 0;
@@ -1401,17 +1422,43 @@ line-height:1.7}
 outline:none}
 
 
+/* Laptop / desktop: keep photo bands feeling large, and give RSVP photo more width. */
+@media (width>=901px){
+.wedding-page .hero{
+height:min(900px,calc(100svh - 96px));
+min-height:640px}
+.wedding-page .welcome,
+.wedding-page .photo-band{
+height:min(880px,calc(100svh - 96px));
+min-height:620px}
+.wedding-page .panel{
+grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+gap:5%}
+.wedding-page section.panel>.bg,
+.wedding-page section.panel>.bg-picture{
+/* Width-led 3/2 box stays large as the image column grows. */
+min-width:0}
+}
+
+
 @media (width>=1500px){
 .wedding-page .hero>.bg,
 .wedding-page .hero>.bg-picture>.bg{
-object-position:center 24%}
+object-position:center 18%}
+.wedding-page .welcome>.bg,
+.wedding-page .welcome>.bg-picture>.bg{
+object-position:center 20%}
 }
 
 
 @media (width>=2000px){
 .wedding-page .hero{
-height:min(1000px,100svh - 132px);
+height:min(1000px,100svh - 96px);
 min-height:900px}
+.wedding-page .welcome,
+.wedding-page .photo-band{
+height:min(960px,100svh - 96px);
+min-height:780px}
 }
 
 
@@ -1467,7 +1514,7 @@ min-height:510px;
 padding:30px 24px}
 .wedding-page .hero>.bg,
 .wedding-page .hero>.bg-picture>.bg{
-object-position:center 25%}
+object-position:center 20%}
 .wedding-page .hero-eyebrow{
 margin-bottom:16px;
 font-size:9px}
@@ -1485,7 +1532,7 @@ min-height:540px;
 padding:0}
 .wedding-page .welcome>.bg,
 .wedding-page .welcome>.bg-picture>.bg{
-object-position:center 34%}
+object-position:center 26%}
 .wedding-page .captioned-photo{
 scroll-margin-top:92px}
 .wedding-page #details .guest-calendar-links{
@@ -1585,7 +1632,15 @@ padding:0}
 .wedding-page section.panel>.bg-picture{
 aspect-ratio:3/2;
 height:auto;
-min-height:0}
+max-height:none;
+min-height:0;
+position:static;
+object-position:center 55%}
+.wedding-page section.panel>.bg-picture>.bg{
+aspect-ratio:3/2;
+height:auto;
+object-position:center 55%;
+transform:none}
 .wedding-page section.panel .inner{
 padding:48px 7%}
 }
