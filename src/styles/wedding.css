@@ -995,14 +995,19 @@ padding-top:0;
 padding-bottom:0;
 padding-left:0}
 
-.wedding-page section.panel>.bg{
+/* Include .bg-picture: BgImage wraps WebP in <picture class="bg-picture">,
+   and sticky on that node was covering the RSVP form while scrolling. */
+.wedding-page section.panel>.bg,
+.wedding-page section.panel>.bg-picture{
 aspect-ratio:auto;
 height:100%;
 min-height:560px;
 position:static}
 
 .wedding-page section.panel .inner{
-padding:96px 0}
+padding:96px 0;
+position:relative;
+z-index:1}
 
 .wedding-page .gift-caption{
 padding-bottom:0!important}
@@ -1514,12 +1519,14 @@ font-size:36px}
 flex-direction:column;
 gap:48px;
 display:flex}
-.wedding-page .story-portrait,.wedding-page .panel>.bg{
+.wedding-page .story-portrait,.wedding-page .panel>.bg,
+.wedding-page .panel>.bg-picture{
 width:100%;
 position:static}
 .wedding-page .story-portrait img{
 aspect-ratio:4/5}
-.wedding-page .panel>.bg{
+.wedding-page .panel>.bg,
+.wedding-page .panel>.bg-picture{
 aspect-ratio:3/2}
 .wedding-page .photo-band{
 height:calc(100svh - 154px);
@@ -1574,7 +1581,8 @@ animation:none!important}
 .wedding-page section.panel{
 gap:0;
 padding:0}
-.wedding-page section.panel>.bg{
+.wedding-page section.panel>.bg,
+.wedding-page section.panel>.bg-picture{
 aspect-ratio:3/2;
 height:auto;
 min-height:0}
