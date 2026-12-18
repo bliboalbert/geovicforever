@@ -441,7 +441,7 @@
     ],
     "imageSrc": "/site-assets/couple-rsvp.jpeg",
     "imageAlt": "George and Victoria holding hands outside the courthouse",
-    "endpoint": "https://script.google.com/macros/s/AKfycby0Jr2vFQhBZ9bWBXB2im5DfTHzayRsSIQEQ1sSkgjGTxyizYnMLNiG6ciJW0Q0kcD0jg/exec",
+    "endpoint": "https://script.google.com/macros/s/AKfycbyTF3Yji4kC41RQMySFQeltw9euAEKP69Hy4twO9LDz7Nbq55lEZQaCH97GashBm2Nu/exec",
     "localStorageKey": "geovic-rsvp-id",
     "imageWebpSrc": "/site-assets/couple-rsvp.webp"
   },
