@@ -292,7 +292,7 @@ function sendEmails_(data) {
     '',
     data.updated
       ? 'We received your updated RSVP for George & Victoria’s wedding.'
-      : 'Thank you for your RSVP for George & Victoria’s wedding.',
+      : 'Thank you for your response to our wedding invitation.',
     '',
     'Your reply:',
     '• Attending: ' + attendingGuest,
