@@ -63,7 +63,7 @@ export default function BridalPage() {
 
   return (
     <>
-      <SiteHeader homePrefix="/" />
+      <SiteHeader />
       <main className="bridal-team screen center" id="bridal">
         <div className="inner">
           <h1>{bridal.page.heading}</h1>
@@ -80,7 +80,7 @@ export default function BridalPage() {
 
           <nav className="outline-section-nav" aria-label="Outline navigation">
             <Link
-              to={{ pathname: '/', hash: 'outline' }}
+              to="/outline"
               className="guest-text-link outline-back"
               onClick={() => setActiveOutlineSection(null)}
             >
@@ -88,11 +88,7 @@ export default function BridalPage() {
             </Link>
             {next && (
               <Link
-                to={
-                  next.href.startsWith('#')
-                    ? { pathname: '/', hash: next.href.slice(1) }
-                    : next.href
-                }
+                to={next.href}
                 className="wedding-button outline-next"
                 onClick={() => setActiveOutlineSection(next.id)}
               >

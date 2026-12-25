@@ -21,16 +21,16 @@ export default function OutlineSectionNav({
 
   return (
     <nav className="outline-section-nav" aria-label="Outline navigation">
-      <a
+      <Link
         className="guest-text-link outline-back"
-        href="#outline"
+        to="/outline"
         onClick={(event) => {
           event.preventDefault()
           onBackToOutline(event)
         }}
       >
         ← Celebration Order of Events
-      </a>
+      </Link>
       {next &&
         (next.href.startsWith('/') ? (
           <Link

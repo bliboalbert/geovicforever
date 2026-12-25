@@ -1,0 +1,105 @@
+{
+  "siteUrl": "https://www.geovicforever.com",
+  "pages": [
+    {
+      "id": "home",
+      "paths": ["/", "/home"],
+      "hashes": ["", "home"],
+      "title": "GEOVIC: George and Victoria",
+      "description": "Celebrate George and Victoria’s wedding on June 19, 2027 in Lexington and Georgetown, Kentucky. Explore their story, wedding details, and RSVP.",
+      "ogDescription": "Join George and Victoria for their wedding celebration on June 19, 2027 in Kentucky.",
+      "image": "/og/home.jpg",
+      "imageAlt": "George and Victoria standing together in kente",
+      "imageWidth": 808,
+      "imageHeight": 1200
+    },
+    {
+      "id": "welcome",
+      "paths": ["/welcome"],
+      "hashes": ["welcome"],
+      "title": "Welcome — GEOVIC",
+      "description": "We would be honored to celebrate George and Victoria’s wedding with you.",
+      "image": "/og/welcome.jpg",
+      "imageAlt": "George and Victoria smiling at each other on a staircase",
+      "imageWidth": 799,
+      "imageHeight": 1200
+    },
+    {
+      "id": "outline",
+      "paths": ["/outline"],
+      "hashes": ["outline"],
+      "title": "The Celebration — GEOVIC",
+      "description": "Order of events for George and Victoria’s wedding on June 19, 2027.",
+      "image": "/og/home.jpg",
+      "imageAlt": "George and Victoria standing together in kente",
+      "imageWidth": 808,
+      "imageHeight": 1200
+    },
+    {
+      "id": "journey",
+      "paths": ["/journey", "/throwback"],
+      "hashes": ["journey", "throwback"],
+      "title": "Our Story — GEOVIC",
+      "description": "From church camp to forever: the story of George and Victoria.",
+      "image": "/og/journey.jpg",
+      "imageAlt": "George and Victoria together in kente",
+      "imageWidth": 1196,
+      "imageHeight": 1200
+    },
+    {
+      "id": "details",
+      "paths": ["/details"],
+      "hashes": ["details"],
+      "title": "Wedding Details — GEOVIC",
+      "description": "Ceremony, cocktail hour, and reception details for June 19, 2027 in Lexington and Georgetown, Kentucky.",
+      "image": "/og/home.jpg",
+      "imageAlt": "George and Victoria standing together in kente",
+      "imageWidth": 808,
+      "imageHeight": 1200
+    },
+    {
+      "id": "stay",
+      "paths": ["/stay"],
+      "hashes": ["stay"],
+      "title": "Where to Stay — GEOVIC",
+      "description": "Travel and stay recommendations for George and Victoria’s wedding weekend.",
+      "image": "/og/home.jpg",
+      "imageAlt": "George and Victoria standing together in kente",
+      "imageWidth": 808,
+      "imageHeight": 1200
+    },
+    {
+      "id": "bridal",
+      "paths": ["/bridalhtml-3a6a09d13fb4ee8e", "/bridal"],
+      "hashes": [],
+      "title": "The Wedding Party — GEOVIC",
+      "description": "Meet the wedding party celebrating George and Victoria’s wedding.",
+      "image": "/og/bridal.jpg",
+      "imageAlt": "Rhoda, maid of honor",
+      "imageWidth": 598,
+      "imageHeight": 510
+    },
+    {
+      "id": "rsvp",
+      "paths": ["/rsvp"],
+      "hashes": ["rsvp"],
+      "title": "RSVP — GEOVIC",
+      "description": "Kindly reply to George and Victoria’s wedding invitation by May 10, 2027.",
+      "image": "/og/rsvp.jpg",
+      "imageAlt": "George and Victoria holding hands outside the courthouse",
+      "imageWidth": 1200,
+      "imageHeight": 800
+    },
+    {
+      "id": "gifts",
+      "paths": ["/gifts"],
+      "hashes": ["gifts"],
+      "title": "Gift — GEOVIC",
+      "description": "With love and gratitude from George and Victoria.",
+      "image": "/og/gifts.jpg",
+      "imageAlt": "George and Victoria embracing by a window",
+      "imageWidth": 799,
+      "imageHeight": 1200
+    }
+  ]
+}
