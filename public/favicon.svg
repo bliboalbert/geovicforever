@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <style>
+    .g { fill: #5C2F95; }
+    .v { fill: #8E5F7A; }
+    @media (prefers-color-scheme: dark) {
+      .g { fill: #FCFCFA; }
+      .v { fill: #C9A0B8; }
+    }
+  </style>
+  <path class="g" d="M 92.00,12.77 A 58.00 58.00 0 1 0 114.21,90.23 L 92.14,78.49 A 33.00 33.00 0 1 1 79.50,34.42 Z"/>
+  <rect class="g" x="95.80" y="64.00" width="26.40" height="57.00" rx="1.6"/>
+  <rect class="g" x="73.00" y="53.50" width="49.20" height="22.00" rx="1.2"/>
+  <path class="v" d="M 36.00,34.00 L 48.40,34.00 L 53.50,86.31 L 58.60,34.00 L 71.00,34.00 L 56.97,94.00 L 50.03,94.00 Z"/>
+</svg>
