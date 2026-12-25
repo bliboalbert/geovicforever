@@ -1,5 +1,18 @@
 {
   "rewrites": [
+    { "source": "/welcome", "destination": "/welcome/index.html" },
+    { "source": "/outline", "destination": "/outline/index.html" },
+    { "source": "/journey", "destination": "/journey/index.html" },
+    { "source": "/throwback", "destination": "/throwback/index.html" },
+    { "source": "/details", "destination": "/details/index.html" },
+    { "source": "/stay", "destination": "/stay/index.html" },
+    { "source": "/rsvp", "destination": "/rsvp/index.html" },
+    { "source": "/gifts", "destination": "/gifts/index.html" },
+    { "source": "/bridal", "destination": "/bridal/index.html" },
+    {
+      "source": "/bridalhtml-3a6a09d13fb4ee8e",
+      "destination": "/bridalhtml-3a6a09d13fb4ee8e/index.html"
+    },
     {
       "source": "/((?!robots\\.txt|sitemap\\.xml|.*\\..*).*)",
       "destination": "/index.html"

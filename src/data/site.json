@@ -6,27 +6,27 @@
       "title": "GEOVIC: George and Victoria",
       "description": "Join George and Victoria for their wedding celebration on June 19, 2027 in Kentucky.",
       "type": "website",
-      "image": "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_4h6yr6wvvf9q4amm3524bgvdzm/f31f285dbbc27a062e6cf340e68d74e1_1796916549262.png"
+      "image": "https://www.geovicforever.com/og/home.jpg"
     },
     "twitter": {
       "card": "summary_large_image",
       "title": "GEOVIC: George and Victoria",
       "description": "Join George and Victoria for their wedding celebration on June 19, 2027 in Kentucky.",
-      "image": "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_4h6yr6wvvf9q4amm3524bgvdzm/f31f285dbbc27a062e6cf340e68d74e1_1796916549262.png"
+      "image": "https://www.geovicforever.com/og/home.jpg"
     }
   },
   "nav": [
     {
       "label": "GEOVIC",
-      "href": "#home"
+      "href": "/"
     },
     {
       "label": "Welcome",
-      "href": "#welcome"
+      "href": "/welcome"
     },
     {
       "label": "Celebration",
-      "href": "#outline"
+      "href": "/outline"
     }
   ],
   "hero": {
@@ -67,17 +67,17 @@
       {
         "num": "01",
         "label": "Our Story",
-        "href": "#journey"
+        "href": "/journey"
       },
       {
         "num": "02",
         "label": "Wedding Details",
-        "href": "#details"
+        "href": "/details"
       },
       {
         "num": "03",
         "label": "Where to Stay",
-        "href": "#stay"
+        "href": "/stay"
       },
       {
         "num": "04",
@@ -87,12 +87,12 @@
       {
         "num": "05",
         "label": "RSVP",
-        "href": "#rsvp"
+        "href": "/rsvp"
       },
       {
         "num": "06",
         "label": "Gift",
-        "href": "#gifts"
+        "href": "/gifts"
       }
     ]
   },

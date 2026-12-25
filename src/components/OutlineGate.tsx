@@ -11,7 +11,7 @@ type Props = {
 /** Soft-gate for routes that should only open from the Celebration outline. */
 export default function OutlineGate({
   children,
-  redirectTo = '/#outline',
+  redirectTo = '/outline',
 }: Props) {
   const location = useLocation()
 

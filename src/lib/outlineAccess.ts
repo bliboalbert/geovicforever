@@ -38,17 +38,17 @@ export type OutlineItem = {
 }
 
 export const OUTLINE_FLOW: OutlineItem[] = [
-  { id: 'journey', num: '01', label: 'Our Story', href: '#journey' },
-  { id: 'details', num: '02', label: 'Wedding Details', href: '#details' },
-  { id: 'stay', num: '03', label: 'Where to Stay', href: '#stay' },
+  { id: 'journey', num: '01', label: 'Our Story', href: '/journey' },
+  { id: 'details', num: '02', label: 'Wedding Details', href: '/details' },
+  { id: 'stay', num: '03', label: 'Where to Stay', href: '/stay' },
   {
     id: 'bridal',
     num: '04',
     label: 'The Wedding Party',
     href: BRIDAL_PATH,
   },
-  { id: 'rsvp', num: '05', label: 'RSVP', href: '#rsvp' },
-  { id: 'gifts', num: '06', label: 'Gift', href: '#gifts' },
+  { id: 'rsvp', num: '05', label: 'RSVP', href: '/rsvp' },
+  { id: 'gifts', num: '06', label: 'Gift', href: '/gifts' },
 ]
 
 /** In-memory fallbacks when sessionStorage is unavailable. */
@@ -130,19 +130,37 @@ export function hashFromHref(href: string): string | null {
   return hash || null
 }
 
+function pathFromHref(href: string): string {
+  const withoutHash = href.split('#')[0] ?? href
+  const path = withoutHash.split('?')[0] ?? withoutHash
+  if (!path) return '/'
+  const trimmed = path.replace(/\/+$/, '')
+  return trimmed === '' ? '/' : trimmed
+}
+
 export function outlineTargetFromHref(href: string): OutlineTarget | null {
   if (href === BRIDAL_PATH || href.startsWith(`${BRIDAL_PATH}?`)) return 'bridal'
   if (href === '/bridal' || href.startsWith('/bridal?')) return 'bridal'
+
   const hash = hashFromHref(href)
-  if (!hash) return null
   if (hash === 'throwback') return 'journey'
-  return isOutlineTarget(hash) ? hash : null
+  if (hash && isOutlineTarget(hash)) return hash
+
+  const path = pathFromHref(href)
+  if (path === '/throwback' || path === '/journey') return 'journey'
+  if (path === '/details') return 'details'
+  if (path === '/stay') return 'stay'
+  if (path === '/rsvp') return 'rsvp'
+  if (path === '/gifts') return 'gifts'
+  return null
 }
 
 export function isGatedHref(href: string): boolean {
   if (href === BRIDAL_PATH || href.startsWith(`${BRIDAL_PATH}?`)) return true
+  if (href === '/bridal' || href.startsWith('/bridal?')) return true
   const hash = hashFromHref(href)
-  return hash != null && GATED_HASHES.has(hash)
+  if (hash != null && GATED_HASHES.has(hash)) return true
+  return outlineTargetFromHref(href) != null && !hash
 }
 
 export function getOutlineItem(id: OutlineTarget): OutlineItem {

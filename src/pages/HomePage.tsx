@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import site from '../data/site.json'
 import SiteHeader from '../components/SiteHeader'
 import Countdown from '../components/Countdown'
@@ -19,6 +19,7 @@ import {
   setActiveOutlineSection,
   type OutlineTarget,
 } from '../lib/outlineAccess'
+import { homeSectionFromLocation } from '../lib/shareMeta'
 
 function boldHamburg(text: string) {
   const marker = 'Hamburg / East Lexington area'
@@ -33,11 +34,21 @@ function boldHamburg(text: string) {
   )
 }
 
+function sectionTarget(section: string): OutlineTarget | null {
+  if (!section) return null
+  return outlineTargetFromHref(
+    `/${section === 'throwback' ? 'journey' : section}`,
+  )
+}
+
 function initialActiveSection(): OutlineTarget | null {
-  const hash = window.location.hash.replace(/^#/, '')
-  const target = outlineTargetFromHref(`#${hash}`)
+  const section = homeSectionFromLocation(
+    window.location.pathname,
+    window.location.hash,
+  )
+  const target = sectionTarget(section)
   if (!target) return null
-  if (SHAREABLE_DEEP_LINKS.has(hash)) {
+  if (SHAREABLE_DEEP_LINKS.has(section) || SHAREABLE_DEEP_LINKS.has(target)) {
     setActiveOutlineSection(target)
     return target
   }
@@ -46,6 +57,8 @@ function initialActiveSection(): OutlineTarget | null {
 }
 
 export default function HomePage() {
+  const location = useLocation()
+  const navigate = useNavigate()
   const [storyOpen, setStoryOpen] = useState(false)
   const [activeSection, setActiveSection] = useState<OutlineTarget | null>(
     initialActiveSection,
@@ -55,56 +68,68 @@ export default function HomePage() {
   const hiddenChapters = site.journey.chapters.filter((c) => c.inStoryMore)
 
   useEffect(() => {
-    const syncFromLocation = () => {
-      const hash = window.location.hash.replace(/^#/, '')
+    const hash = location.hash.replace(/^#/, '')
+    const hashPaths: Record<string, string> = {
+      home: '/',
+      welcome: '/welcome',
+      outline: '/outline',
+      journey: '/journey',
+      throwback: '/journey',
+      details: '/details',
+      stay: '/stay',
+      rsvp: '/rsvp',
+      gifts: '/gifts',
+    }
+    if (hash && hashPaths[hash]) {
+      navigate(hashPaths[hash], { replace: true })
+      return
+    }
 
-      if (hash && GATED_HASHES.has(hash)) {
-        const target = outlineTargetFromHref(`#${hash}`)
-        if (!target) {
-          setActiveOutlineSection(null)
-          setActiveSection(null)
-          window.history.replaceState(null, '', '/#outline')
-          setPendingHash('outline')
-          return
-        }
+    const section = homeSectionFromLocation(location.pathname, location.hash)
 
-        // Allowlisted share targets open without a prior outline unlock.
-        if (SHAREABLE_DEEP_LINKS.has(hash)) {
-          setActiveOutlineSection(target)
-          setActiveSection(target)
-          setPendingHash(hash)
-          return
-        }
-
-        const allowed = getActiveOutlineSection()
-        if (allowed !== target) {
-          setActiveOutlineSection(null)
-          setActiveSection(null)
-          window.history.replaceState(null, '', '/#outline')
-          setPendingHash('outline')
-          return
-        }
-        setActiveSection(target)
-        setPendingHash(hash)
+    if (section && GATED_HASHES.has(section)) {
+      const target = sectionTarget(section)
+      if (!target) {
+        setActiveOutlineSection(null)
+        setActiveSection(null)
+        navigate('/outline', { replace: true })
+        setPendingHash('outline')
         return
       }
 
-      // Public anchors (or bare /) close any revealed gated section.
-      if (!hash || hash === 'outline' || hash === 'welcome' || hash === 'home') {
+      // Allowlisted share targets open without a prior outline unlock.
+      if (SHAREABLE_DEEP_LINKS.has(section) || SHAREABLE_DEEP_LINKS.has(target)) {
+        setActiveOutlineSection(target)
+        setActiveSection(target)
+        setPendingHash(section)
+        return
+      }
+
+      const allowed = getActiveOutlineSection()
+      if (allowed !== target) {
         setActiveOutlineSection(null)
         setActiveSection(null)
-        if (hash) setPendingHash(hash)
+        navigate('/outline', { replace: true })
+        setPendingHash('outline')
+        return
       }
+      setActiveSection(target)
+      setPendingHash(section)
+      return
     }
 
-    syncFromLocation()
-    window.addEventListener('hashchange', syncFromLocation)
-    window.addEventListener('popstate', syncFromLocation)
-    return () => {
-      window.removeEventListener('hashchange', syncFromLocation)
-      window.removeEventListener('popstate', syncFromLocation)
+    // Public pages (or bare /) close any revealed gated section.
+    if (
+      !section ||
+      section === 'outline' ||
+      section === 'welcome' ||
+      section === 'home'
+    ) {
+      setActiveOutlineSection(null)
+      setActiveSection(null)
+      if (section) setPendingHash(section)
     }
-  }, [])
+  }, [location.pathname, location.hash, navigate])
 
   useEffect(() => {
     if (!pendingHash) return
@@ -142,7 +167,7 @@ export default function HomePage() {
 
     event?.preventDefault()
     const id = href.replace(/^#/, '')
-    window.history.pushState(null, '', href)
+    navigate(id ? `/${id === 'home' ? '' : id}` : '/')
     setPendingHash(id)
   }
 
@@ -150,7 +175,7 @@ export default function HomePage() {
     event?.preventDefault()
     setActiveOutlineSection(null)
     setActiveSection(null)
-    window.history.pushState(null, '', '#outline')
+    navigate('/outline')
     setPendingHash('outline')
   }
 

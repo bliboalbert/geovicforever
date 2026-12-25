@@ -1,20 +1,15 @@
-type Props = {
-  /** Use "/" on subpages so anchors return to the homepage */
-  homePrefix?: string
-}
+import { Link } from 'react-router-dom'
 
 /** Primary nav: only the first three public pages (Home, Welcome, Celebration). */
-export default function SiteHeader({ homePrefix = '' }: Props) {
-  const href = (hash: string) => `${homePrefix}${hash}`
-
+export default function SiteHeader() {
   return (
     <header className="nav">
-      <a className="brand" href={href('#home')}>
+      <Link className="brand" to="/">
         GEOVIC
-      </a>
+      </Link>
       <nav aria-label="Main">
-        <a href={href('#welcome')}>Welcome</a>
-        <a href={href('#outline')}>Celebration</a>
+        <Link to="/welcome">Welcome</Link>
+        <Link to="/outline">Celebration</Link>
       </nav>
     </header>
   )

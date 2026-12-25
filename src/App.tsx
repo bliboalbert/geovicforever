@@ -3,13 +3,30 @@ import HomePage from './pages/HomePage'
 import BridalPage from './pages/BridalPage'
 import NotFoundPage from './pages/NotFoundPage'
 import OutlineGate from './components/OutlineGate'
+import ShareMeta from './components/ShareMeta'
 import { BRIDAL_PATH } from './lib/outlineAccess'
+
+const HOME_PATHS = [
+  '/',
+  '/home',
+  '/welcome',
+  '/outline',
+  '/journey',
+  '/throwback',
+  '/details',
+  '/stay',
+  '/rsvp',
+  '/gifts',
+]
 
 export default function App() {
   return (
     <div className="wedding-page">
+      <ShareMeta />
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        {HOME_PATHS.map((path) => (
+          <Route key={path} path={path} element={<HomePage />} />
+        ))}
         <Route
           path={BRIDAL_PATH}
           element={

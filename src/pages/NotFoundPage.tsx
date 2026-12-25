@@ -4,7 +4,7 @@ import SiteHeader from '../components/SiteHeader'
 export default function NotFoundPage() {
   return (
     <>
-      <SiteHeader homePrefix="/" />
+      <SiteHeader />
       <main className="screen center">
         <div className="inner" style={{ textAlign: 'center' }}>
           <p className="section-kicker">404</p>
